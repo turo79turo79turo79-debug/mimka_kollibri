@@ -520,11 +520,12 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div id="modal-color-section" class="transition-opacity duration-200">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-semibold uppercase tracking-wider text-leather-espresso/80">Цвет кожи</span>
                             <span id="modal-selected-color-name" class="text-xs font-semibold text-sage-dark">Тёплый коньяк</span>
                         </div>
+                        <p id="modal-color-locked-hint" class="text-xs text-leather-espresso/65 mb-2">Нажмите «Индивидуальный пошив», чтобы выбрать цвет кожи и примерить его на фото.</p>
                         <div class="grid grid-cols-2 gap-2" id="modal-color-swatches"></div>
                     </div>
 
@@ -927,18 +928,37 @@
             });
         });
 
+        function updateColorSelectionState() {
+            const isCustom = activeOrderMode === 'custom';
+            const section = document.getElementById('modal-color-section');
+            const hint = document.getElementById('modal-color-locked-hint');
+            if (section) {
+                section.classList.toggle('opacity-55', !isCustom);
+            }
+            if (hint) {
+                hint.classList.toggle('hidden', isCustom);
+            }
+        }
+
         function renderColorSwatches() {
             const container = document.getElementById('modal-color-swatches');
+            const isCustom = activeOrderMode === 'custom';
             container.innerHTML = '';
             leatherColors.forEach((col, idx) => {
                 const isSelected = idx === activeColorIndex;
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = `flex items-center gap-2.5 p-2 rounded-xl border text-left text-xs transition-all ${
-                    isSelected
-                        ? 'border-sage-dark bg-sage-light/70 font-semibold text-leather-espresso shadow-sm'
-                        : 'border-leather-sand bg-leather-cream text-leather-espresso/80 hover:border-sage'
-                }`;
+                btn.disabled = !isCustom;
+                btn.setAttribute('aria-disabled', String(!isCustom));
+                if (!isCustom) {
+                    btn.className = 'flex items-center gap-2.5 p-2 rounded-xl border border-leather-sand/80 bg-leather-cream/70 text-left text-xs text-leather-espresso/50 cursor-not-allowed';
+                } else {
+                    btn.className = `flex items-center gap-2.5 p-2 rounded-xl border text-left text-xs transition-all ${
+                        isSelected
+                            ? 'border-sage-dark bg-sage-light/70 font-semibold text-leather-espresso shadow-sm'
+                            : 'border-leather-sand bg-leather-cream text-leather-espresso/80 hover:border-sage'
+                    }`;
+                }
                 btn.innerHTML = `
                     <span class="w-5 h-5 rounded-full shrink-0 border border-black/15" style="background-color: ${col.hex}"></span>
                     <span class="truncate">${col.name}</span>
@@ -946,18 +966,19 @@
                 btn.onclick = () => selectColor(idx);
                 container.appendChild(btn);
             });
+            updateColorSelectionState();
         }
 
         function clampEmbossCoords(xPct, yPct, wrapRect, stampBox) {
-            const halfW = stampBox.offsetWidth / 2;
-            const halfH = stampBox.offsetHeight / 2;
-            const padX = Math.min(8, Math.max(0, (wrapRect.width - stampBox.offsetWidth) / 2));
-            const padY = Math.min(8, Math.max(0, (wrapRect.height - stampBox.offsetHeight) / 2));
+            const stampW = stampBox.offsetWidth || 0;
+            const stampH = stampBox.offsetHeight || 0;
+            const padX = Math.min(8, Math.max(0, (wrapRect.width - stampW) / 2));
+            const padY = Math.min(8, Math.max(0, (wrapRect.height - stampH) / 2));
 
-            const minX = Math.min(wrapRect.width / 2, halfW + padX);
-            const maxX = Math.max(wrapRect.width / 2, wrapRect.width - halfW - padX);
-            const minY = Math.min(wrapRect.height / 2, halfH + padY);
-            const maxY = Math.max(wrapRect.height / 2, wrapRect.height - halfH - padY);
+            const minX = Math.min(wrapRect.width, Math.max(0, stampW / 2 + padX));
+            const maxX = Math.max(minX, wrapRect.width - stampW / 2 - padX);
+            const minY = Math.min(wrapRect.height, Math.max(0, stampH / 2 + padY));
+            const maxY = Math.max(minY, wrapRect.height - stampH / 2 - padY);
 
             const pxX = (xPct / 100) * wrapRect.width;
             const pxY = (yPct / 100) * wrapRect.height;
@@ -966,8 +987,8 @@
             const clampedY = Math.min(maxY, Math.max(minY, pxY));
 
             return {
-                xPct: wrapRect.width > 0 ? (clampedX / wrapRect.width) * 100 : 50,
-                yPct: wrapRect.height > 0 ? (clampedY / wrapRect.height) * 100 : 50
+                xPct: wrapRect.width > 0 ? Math.round(((clampedX / wrapRect.width) * 100) * 100) / 100 : 50,
+                yPct: wrapRect.height > 0 ? Math.round(((clampedY / wrapRect.height) * 100) * 100) / 100 : 50
             };
         }
 
@@ -1218,12 +1239,14 @@
                 customBox.classList.add('hidden');
             }
 
+            renderColorSwatches();
             updateModalPrice();
             updateModalImageColor();
             window.requestAnimationFrame(applyModalPhotoScroll);
         }
 
         function selectColor(idx) {
+            if (activeOrderMode !== 'custom') return;
             activeColorIndex = idx;
             document.getElementById('modal-selected-color-name').textContent = leatherColors[idx].name;
             renderColorSwatches();
@@ -1442,6 +1465,13 @@
             setEmbossPosition('center');
             setOrderMode('ready');
             selectColor(0);
+        });
+
+        document.getElementById('modal-order-form').addEventListener('input', () => {
+            const successBox = document.getElementById('modal-order-success');
+            if (successBox && !successBox.classList.contains('hidden')) {
+                successBox.classList.add('hidden');
+            }
         });
 
         document.getElementById('order-form').addEventListener('input', () => {
