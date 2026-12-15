@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollibri — Мастерская кожаных изделий ручной работы</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            light: '#E3EFE6',
+                            DEFAULT: '#CBE0D1',
+                            medium: '#8FB59B',
+                            dark: '#4A6B56',
+                        },
+                        leather: {
+                            cream: '#FAF7F2',
+                            sand: '#EFE8DC',
+                            tan: '#C68B59',
+                            cognac: '#8C4A27',
+                            espresso: '#3B2316',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                        script: ['"Alex Brush"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #3B2316;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -10px rgba(59, 35, 22, 0.08);
+        }
+        .card-shadow:hover {
+            box-shadow: 0 20px 40px -12px rgba(59, 35, 22, 0.14);
+        }
+        #modal-image-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+        #modal-sticky-photo {
+            transition: transform 0.12s ease-out;
+            will-change: transform;
+        }
+        #modal-product-image {
+            transition: filter 0.35s ease, transform 0.4s ease;
+        }
+        #modal-color-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            mix-blend-mode: color;
+            transition: opacity 0.35s ease, background-color 0.35s ease;
+        }
+        #modal-tint-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            mix-blend-mode: multiply;
+            transition: opacity 0.35s ease, background-color 0.35s ease;
+        }
+        .emboss-stamp {
+            transition: all 0.28s ease;
+            letter-spacing: 0.16em;
+            user-select: none;
+        }
+        .emboss-blind {
+            color: rgba(34, 18, 9, 0.72);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(20, 10, 4, 0.28));
+            border: 1px solid rgba(34, 18, 9, 0.32);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32), 0 -1px 1px rgba(18, 9, 4, 0.55);
+            box-shadow: inset 0 2px 4px rgba(18, 9, 4, 0.35), 0 2px 8px rgba(0, 0, 0, 0.18);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage selection:text-leather-espresso">
+
+    <!-- Шапка сайта в лёгком зелёном цвете -->
+    <header class="sticky top-0 z-50 bg-sage-light/95 backdrop-blur-md border-b border-sage shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-32">
+                <a href="#" class="self-end pb-2.5 flex flex-col items-start group">
+                    <div class="inline-flex items-end">
+                        <span class="font-script text-5xl sm:text-6xl text-[#2B1D16] leading-none tracking-normal select-none">Kollibri</span>
+                        <svg class="w-14 h-14 sm:w-16 sm:h-16 -ml-5 sm:-ml-6 mb-7 sm:mb-8 shrink-0 text-[#2B1D16] group-hover:scale-105 group-hover:-rotate-3 transition-transform duration-300" viewBox="0 0 335 359" xmlns="http://www.w3.org/2000/svg" aria-label="Эмблема Kollibri">
+                            <path fill="#A67649" d="M238.0 278.0Q237.2 278.0 236.0 279.8Q234.7 281.6 233.2 284.3Q231.6 287.0 229.8 290.1Q227.9 293.1 225.9 296.2Q223.9 299.3 221.8 302.5Q219.7 305.7 217.5 308.8Q215.2 311.9 212.9 315.0Q210.6 318.0 208.0 321.1Q205.4 324.1 202.8 327.2Q200.1 330.2 198.0 333.0Q196.0 335.7 195.7 337.5Q195.4 339.2 197.1 339.4Q198.7 339.6 201.4 338.6Q204.1 337.6 207.2 335.9Q210.3 334.1 213.4 331.8Q216.5 329.4 219.3 326.7Q222.1 323.9 224.4 321.0Q226.7 318.0 228.7 314.9Q230.6 311.9 232.2 308.8Q233.7 305.7 235.0 302.5Q236.3 299.3 237.2 296.2Q238.0 293.1 238.6 290.1Q239.2 287.0 239.3 284.3Q239.4 281.6 239.0 279.8Q238.7 278.0 238.0 278.0Z"/>
+                            <path fill="#A67649" d="M219.3 270.7Q218.6 270.4 216.9 272.1Q215.2 273.8 212.9 276.5Q210.6 279.3 207.9 282.5Q205.2 285.7 202.4 288.8Q199.6 291.9 196.6 294.9Q193.6 297.9 190.5 300.8Q187.3 303.6 184.2 306.2Q181.0 308.9 178.4 311.4Q175.7 313.8 174.1 315.8Q172.5 317.8 173.2 318.9Q174.0 320.0 176.2 320.0Q178.5 319.9 181.6 318.9Q184.7 318.0 187.9 316.5Q191.0 315.1 194.1 313.0Q197.3 311.0 200.4 308.4Q203.4 305.8 206.1 302.9Q208.8 299.9 210.9 296.8Q212.9 293.7 214.6 290.5Q216.3 287.3 217.5 284.2Q218.6 281.0 219.4 278.1Q220.1 275.2 220.1 273.1Q220.1 271.0 219.3 270.7Z"/>
+                            <path fill="currentColor" d="M232.8 186.0Q231.9 186.0 232.3 187.8Q232.7 189.6 233.9 192.3Q235.1 195.0 236.6 198.0Q238.0 201.0 239.5 204.0Q240.9 207.0 242.2 210.1Q243.6 213.1 244.8 216.2Q245.9 219.3 246.9 222.5Q247.9 225.7 248.8 228.8Q249.6 231.9 250.3 234.9Q250.9 238.0 251.5 241.0Q252.0 244.0 252.5 247.1Q252.9 250.1 253.3 253.2Q253.6 256.3 253.8 259.5Q253.9 262.7 253.9 265.8Q253.9 268.9 253.8 272.0Q253.6 275.0 253.3 278.0Q252.9 281.0 252.4 284.1Q251.9 287.1 251.3 290.2Q250.6 293.3 249.7 296.5Q248.8 299.7 247.8 302.8Q246.7 305.9 245.5 309.0Q244.2 312.0 242.9 315.0Q241.7 318.0 240.2 321.1Q238.8 324.1 237.2 327.2Q235.6 330.3 233.8 333.5Q231.9 336.7 230.2 339.7Q228.6 342.7 227.7 345.0Q226.8 347.3 227.5 348.2Q228.2 349.2 230.3 348.1Q232.4 347.0 235.2 344.8Q238.0 342.5 240.9 339.6Q243.8 336.6 246.5 333.5Q249.2 330.3 251.5 327.2Q253.7 324.1 255.6 321.1Q257.5 318.0 259.1 315.0Q260.6 312.0 261.9 309.0Q263.2 305.9 264.4 302.8Q265.6 299.7 266.6 296.5Q267.6 293.3 268.4 290.2Q269.1 287.1 269.7 284.1Q270.3 281.0 270.5 278.0Q270.8 275.0 270.9 271.9Q271.0 268.9 271.0 265.8Q270.9 262.7 270.7 259.5Q270.5 256.3 270.0 253.2Q269.6 250.1 268.9 247.1Q268.2 244.0 267.4 241.0Q266.6 238.0 265.6 235.0Q264.5 231.9 263.2 228.8Q261.9 225.7 260.4 222.5Q259.0 219.3 257.4 216.2Q255.8 213.1 254.1 210.1Q252.3 207.0 250.2 204.0Q248.0 201.0 245.6 198.0Q243.2 195.0 240.6 192.3Q238.0 189.6 235.8 187.8Q233.6 186.0 232.8 186.0Z"/>
+                            <path fill="#A67649" d="M312.8 119.7Q311.9 119.5 309.7 120.8Q307.5 122.1 304.8 124.0Q302.0 125.9 299.0 128.0Q296.0 130.0 293.0 132.0Q289.9 134.0 286.8 136.0Q283.7 137.9 280.5 139.8Q277.3 141.7 274.2 143.4Q271.1 145.2 268.1 147.0Q265.0 148.7 262.0 150.2Q259.0 151.8 256.0 153.2Q252.9 154.7 249.8 156.0Q246.7 157.3 244.1 158.6Q241.4 160.0 240.0 161.2Q238.6 162.4 239.5 163.2Q240.5 164.1 242.9 164.3Q245.2 164.6 248.2 164.4Q251.3 164.3 254.5 163.7Q257.7 163.1 260.8 162.4Q263.9 161.7 267.0 160.8Q270.0 159.8 273.0 158.7Q276.0 157.5 279.0 155.9Q282.1 154.4 285.2 152.5Q288.3 150.5 291.5 148.2Q294.7 145.8 297.7 143.2Q300.7 140.6 303.5 137.8Q306.2 134.9 308.3 131.9Q310.4 129.0 311.9 126.3Q313.3 123.6 313.5 121.8Q313.7 119.9 312.8 119.7Z"/>
+                            <path fill="currentColor" d="M135.7 113.5Q133.6 113.8 131.1 114.6Q128.5 115.3 125.8 116.4Q123.0 117.4 120.0 118.8Q117.0 120.2 114.0 121.8Q111.0 123.3 108.0 125.0Q105.0 126.6 102.0 128.0Q99.0 129.4 96.0 130.4Q93.0 131.4 90.0 132.0Q87.0 132.6 84.0 132.9Q81.0 133.2 78.0 133.5Q74.9 133.8 71.8 134.1Q68.7 134.3 65.5 134.7Q62.3 135.0 59.2 135.4Q56.1 135.7 53.1 136.1Q50.0 136.4 47.0 136.9Q44.0 137.4 41.0 138.1Q38.0 138.7 35.0 139.4Q32.0 140.0 29.0 140.8Q26.0 141.5 23.0 142.5Q20.0 143.5 17.4 144.9Q14.7 146.2 13.0 147.6Q11.3 149.0 11.6 150.3Q11.8 151.5 13.8 152.0Q15.8 152.5 18.8 152.6Q21.7 152.7 24.8 152.5Q27.9 152.3 31.0 152.2Q34.0 152.1 37.0 152.1Q40.0 152.1 43.0 152.2Q46.0 152.3 49.0 152.6Q52.0 152.8 55.0 153.1Q58.0 153.3 61.0 153.7Q64.0 154.1 67.0 154.6Q70.0 155.0 73.1 155.5Q76.1 156.0 79.2 156.6Q82.3 157.1 85.5 157.8Q88.7 158.4 91.8 159.2Q94.9 160.1 98.0 161.1Q101.0 162.0 104.0 163.1Q107.0 164.1 110.0 165.2Q113.0 166.4 116.0 167.9Q119.0 169.3 122.0 171.0Q125.0 172.6 128.0 174.7Q131.0 176.7 134.0 178.8Q136.9 181.0 139.7 183.6Q142.5 186.3 145.1 189.2Q147.6 192.1 149.9 195.2Q152.2 198.3 154.5 201.5Q156.7 204.7 158.8 207.8Q160.9 210.9 163.0 213.9Q165.1 217.0 167.3 220.0Q169.5 223.0 172.0 225.9Q174.5 228.9 177.3 231.7Q180.1 234.6 183.1 237.1Q186.0 239.7 189.0 242.0Q192.0 244.3 195.0 246.2Q198.0 248.0 201.1 249.7Q204.1 251.4 207.2 252.7Q210.3 254.0 213.5 255.2Q216.7 256.3 219.8 257.0Q222.9 257.7 225.7 258.0Q228.4 258.3 230.2 258.0Q232.0 257.8 232.0 256.9Q232.0 255.9 230.2 254.7Q228.4 253.5 225.7 252.0Q223.0 250.4 220.0 248.8Q217.0 247.3 214.0 245.4Q211.0 243.4 208.0 241.1Q205.0 238.8 202.0 236.2Q199.0 233.5 196.1 230.6Q193.2 227.6 190.5 224.5Q187.8 221.3 185.5 218.2Q183.2 215.1 181.1 212.1Q179.0 209.0 177.0 206.0Q175.0 203.0 173.0 200.0Q171.0 197.0 169.0 194.0Q167.0 191.0 164.9 188.0Q162.9 185.0 160.7 182.0Q158.5 179.0 156.0 176.1Q153.5 173.1 150.7 170.2Q147.8 167.4 144.8 164.9Q141.7 162.3 138.5 160.1Q135.3 157.8 132.2 156.0Q129.1 154.2 126.4 152.4Q123.6 150.7 121.8 148.8Q120.0 146.9 120.0 144.6Q120.0 142.2 121.8 140.0Q123.6 137.7 126.3 135.8Q129.0 133.9 132.0 132.6Q135.0 131.3 138.0 130.4Q141.0 129.5 144.0 129.1Q147.0 128.6 150.1 128.6Q153.1 128.6 156.2 129.1Q159.3 129.5 162.5 130.3Q165.7 131.1 168.8 132.0Q171.9 132.9 174.4 133.4Q176.9 133.9 178.2 133.5Q179.5 133.1 178.5 131.3Q177.5 129.5 175.2 127.2Q172.9 124.9 170.0 122.8Q167.0 120.7 164.0 119.1Q161.0 117.5 158.0 116.4Q155.0 115.3 152.0 114.5Q148.9 113.8 146.1 113.5Q143.2 113.2 140.5 113.2Q137.8 113.2 135.7 113.5Z"/>
+                            <path fill="#A67649" d="M326.9 48.7Q326.1 48.4 324.2 50.1Q322.2 51.8 319.6 54.5Q316.9 57.3 314.0 60.5Q311.0 63.7 308.0 66.9Q304.9 70.0 301.8 73.2Q298.7 76.3 295.5 79.5Q292.3 82.6 289.1 85.6Q286.0 88.6 282.9 91.4Q279.7 94.2 276.5 97.0Q273.3 99.7 270.2 102.4Q267.0 105.0 263.9 107.7Q260.7 110.3 258.0 112.8Q255.3 115.3 253.9 117.1Q252.4 118.9 253.2 119.5Q254.1 120.1 256.5 119.5Q258.9 118.9 262.0 117.8Q265.0 116.6 268.1 115.1Q271.3 113.5 274.5 111.7Q277.7 109.9 280.9 107.9Q284.0 105.9 287.1 103.7Q290.3 101.5 293.5 99.0Q296.7 96.5 299.8 93.6Q302.9 90.8 305.9 87.8Q308.9 84.7 311.6 81.5Q314.4 78.3 316.7 75.2Q319.1 72.0 320.9 68.9Q322.7 65.7 324.1 62.5Q325.5 59.2 326.4 56.3Q327.3 53.3 327.5 51.2Q327.7 49.0 326.9 48.7Z"/>
+                            <path fill="currentColor" d="M322.5 7.9Q321.8 7.4 319.6 8.0Q317.5 8.5 314.8 9.7Q312.0 10.8 309.0 12.1Q306.0 13.4 303.0 15.0Q300.0 16.5 297.0 18.4Q294.0 20.2 291.0 22.3Q288.0 24.4 285.0 26.7Q282.1 29.0 279.2 31.4Q276.3 33.7 273.5 36.1Q270.7 38.4 267.8 41.0Q264.9 43.5 261.9 46.3Q259.0 49.1 256.0 52.1Q253.0 55.1 250.0 58.2Q247.1 61.3 244.2 64.5Q241.4 67.7 238.8 70.8Q236.2 73.9 233.8 77.0Q231.3 80.0 229.0 83.0Q226.8 86.0 224.5 89.0Q222.3 92.0 220.2 95.0Q218.2 98.0 216.3 101.0Q214.3 104.0 212.5 107.0Q210.7 110.0 209.0 113.0Q207.2 116.0 205.6 119.0Q204.0 122.0 202.8 125.0Q201.6 128.0 200.4 131.1Q199.2 134.1 198.1 137.2Q197.1 140.3 196.1 143.5Q195.1 146.7 194.3 149.8Q193.5 152.9 193.0 155.9Q192.4 159.0 192.2 162.0Q191.9 165.0 191.8 168.0Q191.7 171.0 192.0 174.0Q192.3 177.0 192.9 179.8Q193.5 182.6 194.4 184.6Q195.3 186.6 196.3 187.0Q197.3 187.4 198.0 185.8Q198.8 184.2 199.5 181.6Q200.1 179.0 200.8 176.0Q201.4 172.9 202.3 169.8Q203.2 166.7 204.3 163.5Q205.3 160.3 206.6 157.2Q207.8 154.1 209.0 151.1Q210.3 148.0 211.8 145.0Q213.2 142.0 214.8 139.0Q216.4 136.0 218.2 133.0Q220.0 130.0 221.9 127.0Q223.8 124.0 225.7 121.0Q227.6 118.0 229.7 115.0Q231.8 112.0 233.9 109.1Q235.9 106.1 238.0 103.2Q240.1 100.3 242.3 97.5Q244.5 94.6 247.0 91.6Q249.4 88.6 252.1 85.5Q254.7 82.3 257.4 79.2Q260.0 76.1 262.6 73.1Q265.3 70.0 268.1 67.0Q270.8 64.0 273.6 61.0Q276.3 58.0 279.2 55.0Q282.1 52.0 285.1 49.0Q288.0 46.0 291.0 43.0Q294.0 40.0 297.0 37.0Q300.0 34.0 303.0 31.1Q306.0 28.1 309.0 25.2Q312.0 22.3 314.8 19.6Q317.5 16.8 319.7 14.3Q321.8 11.8 322.5 10.1Q323.2 8.3 322.5 7.9Z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm uppercase tracking-[0.24em] text-sage-dark font-semibold block -mt-1">мастерская кожи</span>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#catalog" class="text-sm font-medium text-leather-espresso hover:text-sage-dark transition-colors">Каталог</a>
+                    <a href="#about-footer" onclick="openAboutInFooter(event)" class="text-sm font-medium text-leather-espresso hover:text-sage-dark transition-colors">О нас</a>
+                    <a href="#contacts-footer" class="text-sm font-medium text-leather-espresso hover:text-sage-dark transition-colors">Контакты</a>
+                    <a href="#order" class="px-5 py-2.5 rounded-full bg-sage-dark text-white text-sm font-medium hover:bg-leather-espresso transition-colors shadow-sm">
+                        Заказать изделие
+                    </a>
+                </nav>
+
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-leather-espresso hover:bg-sage/60 focus:outline-none" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-sage-light border-b border-sage px-4 pt-2 pb-5 space-y-3">
+            <a href="#catalog" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">Каталог</a>
+            <a href="#about-footer" onclick="openAboutInFooter(event)" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">О нас</a>
+            <a href="#contacts-footer" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">Контакты</a>
+            <a href="#order" class="block text-center py-2.5 rounded-full bg-sage-dark text-white text-sm font-medium">Заказать изделие</a>
+        </div>
+    </header>
+
+    <!-- Первый экран (Hero) -->
+    <section class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-light border border-sage text-sage-dark text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-sage-dark"></span>
+                        100% ручная работа и натуральная кожа
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-leather-espresso leading-[1.15]">
+                        Лёгкость формы и тепло натуральной кожи
+                    </h1>
+                    <p class="text-base sm:text-lg text-leather-espresso/80 max-w-xl leading-relaxed">
+                        В мастерской «Kollibri» мы создаём сумки, кошельки и аксессуары, которые с годами становятся только благороднее. Каждое изделие прошивается вручную прочным седельным швом.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-4">
+                        <a href="#catalog" class="px-7 py-3.5 rounded-full bg-leather-cognac text-white font-medium text-sm hover:bg-leather-espresso transition-colors shadow-md">
+                            Смотреть каталог
+                        </a>
+                        <a href="#about-footer" onclick="openAboutInFooter(event)" class="px-7 py-3.5 rounded-full bg-white border border-leather-tan/40 text-leather-espresso font-medium text-sm hover:bg-leather-sand/60 transition-colors">
+                            О нас
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-sage-light via-leather-sand to-leather-tan/30 p-6 sm:p-8 border border-sage/80 card-shadow">
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden relative shadow-sm border border-leather-cognac/15 group">
+                            <img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&w=900&q=80" alt="Мастерская кожаных изделий ручной работы Kollibri" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-leather-espresso/85 via-leather-espresso/25 to-transparent flex flex-col justify-end p-5 text-left">
+                                <p class="font-serif italic text-2xl text-leather-cream leading-snug">«Искусство в каждом стежке»</p>
+                                <p class="text-xs text-leather-cream/85 mt-1">Итальянская и российская кожа растительного дубления</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="font-serif text-2xl font-bold text-sage-dark">100%</div>
+                                <div class="text-xs text-leather-espresso/70">Ручной шов</div>
+                            </div>
+                            <div class="border-x border-leather-espresso/10">
+                                <div class="font-serif text-2xl font-bold text-leather-cognac">5 лет</div>
+                                <div class="text-xs text-leather-espresso/70">Гарантия на швы</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-2xl font-bold text-sage-dark">3–5 дней</div>
+                                <div class="text-xs text-leather-espresso/70">Срок пошива</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог товаров -->
+    <section id="catalog" class="py-16 sm:py-24 bg-white/70 border-y border-leather-sand">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Коллекция</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-leather-espresso mt-2">Каталог изделий</h2>
+                <p class="text-sm sm:text-base text-leather-espresso/75 mt-3">
+                    Нажмите на любое изделие, чтобы открыть карточку, выбрать индивидуальный пошив с примеркой цвета кожи и лазерной гравировкой инициалов.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="filter-buttons">
+                <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-5 py-2 rounded-full text-sm font-medium bg-sage-dark text-white transition-colors">Все изделия</button>
+                <button type="button" data-filter="bags" aria-pressed="false" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-sage-light text-leather-espresso hover:bg-sage transition-colors">Сумки</button>
+                <button type="button" data-filter="wallets" aria-pressed="false" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-sage-light text-leather-espresso hover:bg-sage transition-colors">Кошельки</button>
+                <button type="button" data-filter="notebooks" aria-pressed="false" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-sage-light text-leather-espresso hover:bg-sage transition-colors">Блокноты</button>
+                <button type="button" data-filter="accessories" aria-pressed="false" class="filter-btn px-5 py-2 rounded-full text-sm font-medium bg-sage-light text-leather-espresso hover:bg-sage transition-colors">Аксессуары</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid"></div>
+        </div>
+    </section>
+
+    <!-- Палитра кожи -->
+    <section id="palette" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-leather-sand card-shadow max-w-3xl mx-auto">
+                <span class="text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Материалы</span>
+                <h2 class="font-serif text-3xl font-bold text-leather-espresso mt-1 mb-2">Палитра кожи в наличии</h2>
+                <p class="text-sm text-leather-espresso/70 mb-6">Любое изделие из каталога можно заказать в одном из наших фирменных оттенков:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-4 p-3.5 rounded-xl bg-leather-cream">
+                        <span class="w-10 h-10 rounded-full bg-[#8C4A27] shrink-0 shadow-inner border border-black/10"></span>
+                        <div>
+                            <div class="font-medium text-sm text-leather-espresso">Тёплый коньяк</div>
+                            <div class="text-xs text-leather-espresso/65">Классический рыже-коричневый оттенок</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-3.5 rounded-xl bg-leather-cream">
+                        <span class="w-10 h-10 rounded-full bg-[#3B2316] shrink-0 shadow-inner border border-black/10"></span>
+                        <div>
+                            <div class="font-medium text-sm text-leather-espresso">Горький шоколад</div>
+                            <div class="text-xs text-leather-espresso/65">Глубокий тёмно-коричневый тон</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-3.5 rounded-xl bg-leather-cream">
+                        <span class="w-10 h-10 rounded-full bg-[#4A6B56] shrink-0 shadow-inner border border-black/10"></span>
+                        <div>
+                            <div class="font-medium text-sm text-leather-espresso">Лесной мох</div>
+                            <div class="text-xs text-leather-espresso/65">Фирменный приглушённо-зелёный оттенок</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-3.5 rounded-xl bg-leather-cream">
+                        <span class="w-10 h-10 rounded-full bg-[#1F1F1F] shrink-0 shadow-inner border border-black/10"></span>
+                        <div>
+                            <div class="font-medium text-sm text-leather-espresso">Графитовый чёрный</div>
+                            <div class="text-xs text-leather-espresso/65">Матовая гладкая кожа с естественным блеском</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Нижняя форма заказа в теле сайта -->
+    <section id="order" class="py-16 sm:py-24 bg-sage-light/50 border-t border-sage">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-sage card-shadow">
+                <span class="text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Заявка на пошив</span>
+                <h2 class="font-serif text-3xl font-bold text-leather-espresso mt-1 mb-2">Оформить заказ</h2>
+                <p class="text-sm text-leather-espresso/75 mb-6">Заполните форму, и мастер свяжется с вами в течение часа для уточнения деталей и отправки фото кожи.</p>
+
+                <form id="order-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Ваше имя *</label>
+                            <input type="text" id="customer-name" required placeholder="Анна" class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label for="customer-phone" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Телефон или мессенджер *</label>
+                            <input type="text" id="customer-phone" required placeholder="+7 (999) 123-45-67 / @username" class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div>
+                            <label for="order-mode-select" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Формат исполнения</label>
+                            <select id="order-mode-select" class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
+                                <option value="Готовая модель" data-extra="0">Готовая модель</option>
+                                <option value="Индивидуальный пошив (+1 500 ₽)" data-extra="1500">Индивидуальный пошив (+1 500 ₽)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="product-select" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Выберите изделие *</label>
+                            <select id="product-select" class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
+                                <option value="Сумка кросс-боди «Колибри»" data-price="8900">Сумка кросс-боди «Колибри» — 8 900 ₽</option>
+                                <option value="Шопер из плотной кожи «Мята»" data-price="11500">Шопер из плотной кожи «Мята» — 11 500 ₽</option>
+                                <option value="Поясная сумка «Нектар»" data-price="7400">Поясная сумка «Нектар» — 7 400 ₽</option>
+                                <option value="Сумка-тоут «Ветка»" data-price="10800">Сумка-тоут «Ветка» — 10 800 ₽</option>
+                                <option value="Дорожный саквояж «Маршрут»" data-price="14900">Дорожный саквояж «Маршрут» — 14 900 ₽</option>
+                                <option value="Портмоне классическое «Шалфей»" data-price="4200">Портмоне классическое «Шалфей» — 4 200 ₽</option>
+                                <option value="Картхолдер «Лёгкость»" data-price="1900">Картхолдер «Лёгкость» — 1 900 ₽</option>
+                                <option value="Кошелёк на молнии «Колибри»" data-price="5400">Кошелёк на молнии «Колибри» — 5 400 ₽</option>
+                                <option value="Трэвел-кошелёк «Горизонт»" data-price="6100">Трэвел-кошелёк «Горизонт» — 6 100 ₽</option>
+                                <option value="Блокнот в кожаном переплёте «Колибри»" data-price="3400">Блокнот в кожаном переплёте «Колибри» — 3 400 ₽</option>
+                                <option value="Карманный ежедневник «Роса»" data-price="2600">Карманный ежедневник «Роса» — 2 600 ₽</option>
+                                <option value="Трэвел-блокнот «Странник»" data-price="3900">Трэвел-блокнот «Странник» — 3 900 ₽</option>
+                                <option value="Скетчбук в коже «Крыло»" data-price="4100">Скетчбук в коже «Крыло» — 4 100 ₽</option>
+                                <option value="Деловой планер «Горизонт»" data-price="4500">Деловой планер «Горизонт» — 4 500 ₽</option>
+                                <option value="Обложка для паспорта" data-price="2300">Обложка для паспорта — 2 300 ₽</option>
+                                <option value="Ключница-футляр «Гнездо»" data-price="2100">Ключница-футляр «Гнездо» — 2 100 ₽</option>
+                                <option value="Ремень классический «Колибри»" data-price="4600">Ремень классический «Колибри» — 4 600 ₽</option>
+                                <option value="Чехол для очков «Перо»" data-price="2500">Чехол для очков «Перо» — 2 500 ₽</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="color-select" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Цвет кожи</label>
+                            <select id="color-select" class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
+                                <option value="Тёплый коньяк">Тёплый коньяк</option>
+                                <option value="Горький шоколад">Горький шоколад</option>
+                                <option value="Лесной мох">Лесной мох</option>
+                                <option value="Графитовый чёрный">Графитовый чёрный</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Поле инициалов и лазерной гравировки в нижней форме -->
+                    <div id="main-initials-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-5 p-4 rounded-2xl bg-sage-light/45 border border-sage">
+                        <div>
+                            <label for="main-initials-input" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Инициалы для гравировки</label>
+                            <input type="text" id="main-initials-input" maxlength="6" placeholder="Например: А.К. или M.V." class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage focus:border-sage-dark focus:outline-none text-sm uppercase">
+                        </div>
+                        <div>
+                            <span class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Метод нанесения</span>
+                            <div id="main-initials-method" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage text-sm font-medium text-sage-dark">
+                                Лазерная гравировка
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="order-comment" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Пожелания (детали индивидуального пошива, расположение карманов)</label>
+                        <textarea id="order-comment" rows="3" placeholder="Например: добавить дополнительный карман для карт или добавить держатель для ручки..." class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-leather-espresso/65 font-semibold block">Предварительная стоимость</span>
+                            <span id="main-form-total" class="font-serif text-2xl font-bold text-leather-cognac">8 900 ₽</span>
+                        </div>
+                        <button type="submit" class="sm:min-w-[260px] py-4 px-6 rounded-xl bg-sage-dark text-white font-semibold text-sm hover:bg-leather-espresso transition-colors shadow-md">
+                            Отправить заявку мастеру
+                        </button>
+                    </div>
+                </form>
+
+                <div id="order-success" class="hidden mt-6 p-5 rounded-2xl bg-sage-light border border-sage-dark/30 text-leather-espresso">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-6 h-6 text-sage-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <div>
+                            <h4 class="font-bold text-base">Спасибо! Ваша заявка принята.</h4>
+                            <p class="text-sm text-leather-espresso/80 mt-1" id="success-details"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer class="bg-sage-light border-t border-sage py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div id="about-footer" class="space-y-3 rounded-2xl p-2">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-12 h-12 shrink-0 text-[#2B1D16]" viewBox="0 0 335 359" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path fill="#A67649" d="M238.0 278.0Q237.2 278.0 236.0 279.8Q234.7 281.6 233.2 284.3Q231.6 287.0 229.8 290.1Q227.9 293.1 225.9 296.2Q223.9 299.3 221.8 302.5Q219.7 305.7 217.5 308.8Q215.2 311.9 212.9 315.0Q210.6 318.0 208.0 321.1Q205.4 324.1 202.8 327.2Q200.1 330.2 198.0 333.0Q196.0 335.7 195.7 337.5Q195.4 339.2 197.1 339.4Q198.7 339.6 201.4 338.6Q204.1 337.6 207.2 335.9Q210.3 334.1 213.4 331.8Q216.5 329.4 219.3 326.7Q222.1 323.9 224.4 321.0Q226.7 318.0 228.7 314.9Q230.6 311.9 232.2 308.8Q233.7 305.7 235.0 302.5Q236.3 299.3 237.2 296.2Q238.0 293.1 238.6 290.1Q239.2 287.0 239.3 284.3Q239.4 281.6 239.0 279.8Q238.7 278.0 238.0 278.0Z"/>
+                            <path fill="#A67649" d="M219.3 270.7Q218.6 270.4 216.9 272.1Q215.2 273.8 212.9 276.5Q210.6 279.3 207.9 282.5Q205.2 285.7 202.4 288.8Q199.6 291.9 196.6 294.9Q193.6 297.9 190.5 300.8Q187.3 303.6 184.2 306.2Q181.0 308.9 178.4 311.4Q175.7 313.8 174.1 315.8Q172.5 317.8 173.2 318.9Q174.0 320.0 176.2 320.0Q178.5 319.9 181.6 318.9Q184.7 318.0 187.9 316.5Q191.0 315.1 194.1 313.0Q197.3 311.0 200.4 308.4Q203.4 305.8 206.1 302.9Q208.8 299.9 210.9 296.8Q212.9 293.7 214.6 290.5Q216.3 287.3 217.5 284.2Q218.6 281.0 219.4 278.1Q220.1 275.2 220.1 273.1Q220.1 271.0 219.3 270.7Z"/>
+                            <path fill="currentColor" d="M232.8 186.0Q231.9 186.0 232.3 187.8Q232.7 189.6 233.9 192.3Q235.1 195.0 236.6 198.0Q238.0 201.0 239.5 204.0Q240.9 207.0 242.2 210.1Q243.6 213.1 244.8 216.2Q245.9 219.3 246.9 222.5Q247.9 225.7 248.8 228.8Q249.6 231.9 250.3 234.9Q250.9 238.0 251.5 241.0Q252.0 244.0 252.5 247.1Q252.9 250.1 253.3 253.2Q253.6 256.3 253.8 259.5Q253.9 262.7 253.9 265.8Q253.9 268.9 253.8 272.0Q253.6 275.0 253.3 278.0Q252.9 281.0 252.4 284.1Q251.9 287.1 251.3 290.2Q250.6 293.3 249.7 296.5Q248.8 299.7 247.8 302.8Q246.7 305.9 245.5 309.0Q244.2 312.0 242.9 315.0Q241.7 318.0 240.2 321.1Q238.8 324.1 237.2 327.2Q235.6 330.3 233.8 333.5Q231.9 336.7 230.2 339.7Q228.6 342.7 227.7 345.0Q226.8 347.3 227.5 348.2Q228.2 349.2 230.3 348.1Q232.4 347.0 235.2 344.8Q238.0 342.5 240.9 339.6Q243.8 336.6 246.5 333.5Q249.2 330.3 251.5 327.2Q253.7 324.1 255.6 321.1Q257.5 318.0 259.1 315.0Q260.6 312.0 261.9 309.0Q263.2 305.9 264.4 302.8Q265.6 299.7 266.6 296.5Q267.6 293.3 268.4 290.2Q269.1 287.1 269.7 284.1Q270.3 281.0 270.5 278.0Q270.8 275.0 270.9 271.9Q271.0 268.9 271.0 265.8Q270.9 262.7 270.7 259.5Q270.5 256.3 270.0 253.2Q269.6 250.1 268.9 247.1Q268.2 244.0 267.4 241.0Q266.6 238.0 265.6 235.0Q264.5 231.9 263.2 228.8Q261.9 225.7 260.4 222.5Q259.0 219.3 257.4 216.2Q255.8 213.1 254.1 210.1Q252.3 207.0 250.2 204.0Q248.0 201.0 245.6 198.0Q243.2 195.0 240.6 192.3Q238.0 189.6 235.8 187.8Q233.6 186.0 232.8 186.0Z"/>
+                            <path fill="#A67649" d="M312.8 119.7Q311.9 119.5 309.7 120.8Q307.5 122.1 304.8 124.0Q302.0 125.9 299.0 128.0Q296.0 130.0 293.0 132.0Q289.9 134.0 286.8 136.0Q283.7 137.9 280.5 139.8Q277.3 141.7 274.2 143.4Q271.1 145.2 268.1 147.0Q265.0 148.7 262.0 150.2Q259.0 151.8 256.0 153.2Q252.9 154.7 249.8 156.0Q246.7 157.3 244.1 158.6Q241.4 160.0 240.0 161.2Q238.6 162.4 239.5 163.2Q240.5 164.1 242.9 164.3Q245.2 164.6 248.2 164.4Q251.3 164.3 254.5 163.7Q257.7 163.1 260.8 162.4Q263.9 161.7 267.0 160.8Q270.0 159.8 273.0 158.7Q276.0 157.5 279.0 155.9Q282.1 154.4 285.2 152.5Q288.3 150.5 291.5 148.2Q294.7 145.8 297.7 143.2Q300.7 140.6 303.5 137.8Q306.2 134.9 308.3 131.9Q310.4 129.0 311.9 126.3Q313.3 123.6 313.5 121.8Q313.7 119.9 312.8 119.7Z"/>
+                            <path fill="currentColor" d="M135.7 113.5Q133.6 113.8 131.1 114.6Q128.5 115.3 125.8 116.4Q123.0 117.4 120.0 118.8Q117.0 120.2 114.0 121.8Q111.0 123.3 108.0 125.0Q105.0 126.6 102.0 128.0Q99.0 129.4 96.0 130.4Q93.0 131.4 90.0 132.0Q87.0 132.6 84.0 132.9Q81.0 133.2 78.0 133.5Q74.9 133.8 71.8 134.1Q68.7 134.3 65.5 134.7Q62.3 135.0 59.2 135.4Q56.1 135.7 53.1 136.1Q50.0 136.4 47.0 136.9Q44.0 137.4 41.0 138.1Q38.0 138.7 35.0 139.4Q32.0 140.0 29.0 140.8Q26.0 141.5 23.0 142.5Q20.0 143.5 17.4 144.9Q14.7 146.2 13.0 147.6Q11.3 149.0 11.6 150.3Q11.8 151.5 13.8 152.0Q15.8 152.5 18.8 152.6Q21.7 152.7 24.8 152.5Q27.9 152.3 31.0 152.2Q34.0 152.1 37.0 152.1Q40.0 152.1 43.0 152.2Q46.0 152.3 49.0 152.6Q52.0 152.8 55.0 153.1Q58.0 153.3 61.0 153.7Q64.0 154.1 67.0 154.6Q70.0 155.0 73.1 155.5Q76.1 156.0 79.2 156.6Q82.3 157.1 85.5 157.8Q88.7 158.4 91.8 159.2Q94.9 160.1 98.0 161.1Q101.0 162.0 104.0 163.1Q107.0 164.1 110.0 165.2Q113.0 166.4 116.0 167.9Q119.0 169.3 122.0 171.0Q125.0 172.6 128.0 174.7Q131.0 176.7 134.0 178.8Q136.9 181.0 139.7 183.6Q142.5 186.3 145.1 189.2Q147.6 192.1 149.9 195.2Q152.2 198.3 154.5 201.5Q156.7 204.7 158.8 207.8Q160.9 210.9 163.0 213.9Q165.1 217.0 167.3 220.0Q169.5 223.0 172.0 225.9Q174.5 228.9 177.3 231.7Q180.1 234.6 183.1 237.1Q186.0 239.7 189.0 242.0Q192.0 244.3 195.0 246.2Q198.0 248.0 201.1 249.7Q204.1 251.4 207.2 252.7Q210.3 254.0 213.5 255.2Q216.7 256.3 219.8 257.0Q222.9 257.7 225.7 258.0Q228.4 258.3 230.2 258.0Q232.0 257.8 232.0 256.9Q232.0 255.9 230.2 254.7Q228.4 253.5 225.7 252.0Q223.0 250.4 220.0 248.8Q217.0 247.3 214.0 245.4Q211.0 243.4 208.0 241.1Q205.0 238.8 202.0 236.2Q199.0 233.5 196.1 230.6Q193.2 227.6 190.5 224.5Q187.8 221.3 185.5 218.2Q183.2 215.1 181.1 212.1Q179.0 209.0 177.0 206.0Q175.0 203.0 173.0 200.0Q171.0 197.0 169.0 194.0Q167.0 191.0 164.9 188.0Q162.9 185.0 160.7 182.0Q158.5 179.0 156.0 176.1Q153.5 173.1 150.7 170.2Q147.8 167.4 144.8 164.9Q141.7 162.3 138.5 160.1Q135.3 157.8 132.2 156.0Q129.1 154.2 126.4 152.4Q123.6 150.7 121.8 148.8Q120.0 146.9 120.0 144.6Q120.0 142.2 121.8 140.0Q123.6 137.7 126.3 135.8Q129.0 133.9 132.0 132.6Q135.0 131.3 138.0 130.4Q141.0 129.5 144.0 129.1Q147.0 128.6 150.1 128.6Q153.1 128.6 156.2 129.1Q159.3 129.5 162.5 130.3Q165.7 131.1 168.8 132.0Q171.9 132.9 174.4 133.4Q176.9 133.9 178.2 133.5Q179.5 133.1 178.5 131.3Q177.5 129.5 175.2 127.2Q172.9 124.9 170.0 122.8Q167.0 120.7 164.0 119.1Q161.0 117.5 158.0 116.4Q155.0 115.3 152.0 114.5Q148.9 113.8 146.1 113.5Q143.2 113.2 140.5 113.2Q137.8 113.2 135.7 113.5Z"/>
+                            <path fill="#A67649" d="M326.9 48.7Q326.1 48.4 324.2 50.1Q322.2 51.8 319.6 54.5Q316.9 57.3 314.0 60.5Q311.0 63.7 308.0 66.9Q304.9 70.0 301.8 73.2Q298.7 76.3 295.5 79.5Q292.3 82.6 289.1 85.6Q286.0 88.6 282.9 91.4Q279.7 94.2 276.5 97.0Q273.3 99.7 270.2 102.4Q267.0 105.0 263.9 107.7Q260.7 110.3 258.0 112.8Q255.3 115.3 253.9 117.1Q252.4 118.9 253.2 119.5Q254.1 120.1 256.5 119.5Q258.9 118.9 262.0 117.8Q265.0 116.6 268.1 115.1Q271.3 113.5 274.5 111.7Q277.7 109.9 280.9 107.9Q284.0 105.9 287.1 103.7Q290.3 101.5 293.5 99.0Q296.7 96.5 299.8 93.6Q302.9 90.8 305.9 87.8Q308.9 84.7 311.6 81.5Q314.4 78.3 316.7 75.2Q319.1 72.0 320.9 68.9Q322.7 65.7 324.1 62.5Q325.5 59.2 326.4 56.3Q327.3 53.3 327.5 51.2Q327.7 49.0 326.9 48.7Z"/>
+                            <path fill="currentColor" d="M322.5 7.9Q321.8 7.4 319.6 8.0Q317.5 8.5 314.8 9.7Q312.0 10.8 309.0 12.1Q306.0 13.4 303.0 15.0Q300.0 16.5 297.0 18.4Q294.0 20.2 291.0 22.3Q288.0 24.4 285.0 26.7Q282.1 29.0 279.2 31.4Q276.3 33.7 273.5 36.1Q270.7 38.4 267.8 41.0Q264.9 43.5 261.9 46.3Q259.0 49.1 256.0 52.1Q253.0 55.1 250.0 58.2Q247.1 61.3 244.2 64.5Q241.4 67.7 238.8 70.8Q236.2 73.9 233.8 77.0Q231.3 80.0 229.0 83.0Q226.8 86.0 224.5 89.0Q222.3 92.0 220.2 95.0Q218.2 98.0 216.3 101.0Q214.3 104.0 212.5 107.0Q210.7 110.0 209.0 113.0Q207.2 116.0 205.6 119.0Q204.0 122.0 202.8 125.0Q201.6 128.0 200.4 131.1Q199.2 134.1 198.1 137.2Q197.1 140.3 196.1 143.5Q195.1 146.7 194.3 149.8Q193.5 152.9 193.0 155.9Q192.4 159.0 192.2 162.0Q191.9 165.0 191.8 168.0Q191.7 171.0 192.0 174.0Q192.3 177.0 192.9 179.8Q193.5 182.6 194.4 184.6Q195.3 186.6 196.3 187.0Q197.3 187.4 198.0 185.8Q198.8 184.2 199.5 181.6Q200.1 179.0 200.8 176.0Q201.4 172.9 202.3 169.8Q203.2 166.7 204.3 163.5Q205.3 160.3 206.6 157.2Q207.8 154.1 209.0 151.1Q210.3 148.0 211.8 145.0Q213.2 142.0 214.8 139.0Q216.4 136.0 218.2 133.0Q220.0 130.0 221.9 127.0Q223.8 124.0 225.7 121.0Q227.6 118.0 229.7 115.0Q231.8 112.0 233.9 109.1Q235.9 106.1 238.0 103.2Q240.1 100.3 242.3 97.5Q244.5 94.6 247.0 91.6Q249.4 88.6 252.1 85.5Q254.7 82.3 257.4 79.2Q260.0 76.1 262.6 73.1Q265.3 70.0 268.1 67.0Q270.8 64.0 273.6 61.0Q276.3 58.0 279.2 55.0Q282.1 52.0 285.1 49.0Q288.0 46.0 291.0 43.0Q294.0 40.0 297.0 37.0Q300.0 34.0 303.0 31.1Q306.0 28.1 309.0 25.2Q312.0 22.3 314.8 19.6Q317.5 16.8 319.7 14.3Q321.8 11.8 322.5 10.1Q323.2 8.3 322.5 7.9Z"/>
+                        </svg>
+                        <h3 class="font-serif text-2xl font-bold text-leather-espresso">О нас</h3>
+                    </div>
+                    <p class="text-sm text-leather-espresso/80 leading-relaxed">
+                        «Kollibri» — мастерская кожаных изделий ручной работы. Мы шьём сумки, кошельки, ремни и аксессуары седельным швом из натуральной кожи, принимаем заказы на индивидуальный пошив и бережно упаковываем каждое изделие.
+                    </p>
+                </div>
+
+                <div id="contacts-footer" class="space-y-3">
+                    <h3 class="font-serif text-2xl font-bold text-leather-espresso">Контакты</h3>
+                    <div class="space-y-2.5 text-sm text-leather-espresso/85">
+                        <a href="https://wa.me/79254801924" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group hover:text-leather-espresso transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-[#25D366]/15 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path fill="#25D366" d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.73 6.5L3 29l6.69-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3z"/>
+                                    <path fill="#FFFFFF" d="M22.35 19.35c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+                                </svg>
+                            </span>
+                            <span><strong class="font-semibold text-leather-espresso">WhatsApp:</strong> +7 (925) 480-19-24</span>
+                        </a>
+                        <a href="mailto:hello@kolibri-leather.ru" class="flex items-center gap-3 group hover:text-leather-espresso transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-[#EA4335]/12 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <path fill="#4285F4" d="M4 6.5A2.5 2.5 0 0 1 6.5 4H7v16h-.5A2.5 2.5 0 0 1 4 17.5v-11z"/>
+                                    <path fill="#34A853" d="M17 4h.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H17V4z"/>
+                                    <path fill="#EA4335" d="M7 4h10l-5 4.2L7 4z"/>
+                                    <path fill="#FBBC05" d="M7 4v4.2L12 12l5-3.8V4l-5 4.2L7 4z"/>
+                                    <path fill="#C5221F" d="M7 8.2V20h10V8.2L12 12 7 8.2z"/>
+                                </svg>
+                            </span>
+                            <span><strong class="font-semibold text-leather-espresso">Почта:</strong> hello@kolibri-leather.ru</span>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61573090190644&locale=ru_RU" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group hover:text-leather-espresso transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-[#1877F2]/12 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10" fill="#1877F2"/>
+                                    <path fill="#FFFFFF" d="M13.35 19v-6.38h2.14l.32-2.49h-2.46V8.54c0-.72.2-1.21 1.23-1.21h1.32V5.1c-.23-.03-1.01-.1-1.92-.1-1.9 0-3.2 1.16-3.2 3.29v1.84H8.43v2.49h2.15V19h2.77z"/>
+                                </svg>
+                            </span>
+                            <span><strong class="font-semibold text-leather-espresso">Facebook:</strong> страница мастерской Kollibri</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Интерактивное модальное окно товара -->
+    <div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-leather-espresso/60 backdrop-blur-sm p-4" onclick="handleBackdropClick(event)">
+        <div id="modal-scroll-container" class="bg-white rounded-3xl max-w-3xl w-full border border-sage shadow-2xl relative max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="sticky top-0 z-20 flex justify-end px-4 pt-4 pointer-events-none">
+                <button id="close-modal-btn" type="button" aria-label="Закрыть окно" class="pointer-events-auto w-10 h-10 rounded-full bg-white/95 text-leather-espresso hover:bg-sage-light flex items-center justify-center shadow-md border border-leather-sand transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modal-content-grid" class="grid grid-cols-1 md:grid-cols-12 items-start -mt-14">
+                <div id="modal-sticky-photo" class="md:col-span-5 z-10 bg-leather-sand rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div id="modal-image-wrap" class="w-full h-64 sm:h-72 relative overflow-hidden">
+                        <img id="modal-product-image" src="" alt="" class="w-full h-full object-cover">
+                        <div id="modal-color-overlay"></div>
+                        <div id="modal-tint-overlay"></div>
+
+                        <div id="modal-initials-preview" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Перетащите лазерную гравировку инициалов по фотографии" class="hidden absolute z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-xl backdrop-blur-[2px] emboss-stamp emboss-blind text-center cursor-grab active:cursor-grabbing select-none touch-none">
+                            <span id="modal-initials-preview-text" class="font-serif text-xl sm:text-2xl font-bold block leading-none"></span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 bg-leather-cream border-t border-leather-sand space-y-2.5">
+                        <div id="modal-below-badges" class="hidden flex flex-wrap gap-1.5">
+                            <span id="modal-color-badge" class="hidden px-3 py-1 rounded-full bg-leather-espresso/85 text-leather-cream text-[11px] font-medium">
+                                Цвет кожи: Тёплый коньяк
+                            </span>
+                            <span id="modal-initials-badge" class="hidden px-3 py-1 rounded-full bg-sage-dark/90 text-white text-[11px] font-medium">
+                                Лазерная гравировка: А.К.
+                            </span>
+                        </div>
+                        <p id="modal-preview-hint" class="px-3.5 py-2 rounded-xl bg-white text-leather-espresso text-xs leading-snug border border-leather-sand">
+                            Выберите «Индивидуальный пошив», чтобы примерить цвет кожи и лазерную гравировку инициалов на фото.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7 p-6 sm:p-8 space-y-5">
+                    <div>
+                        <span id="modal-category" class="text-[11px] uppercase tracking-[0.18em] text-sage-dark font-semibold"></span>
+                        <h3 id="modal-title" class="font-serif text-3xl font-bold text-leather-espresso mt-1"></h3>
+                        <p id="modal-description" class="text-sm text-leather-espresso/75 mt-2 leading-relaxed"></p>
+                        <p id="modal-size" class="text-xs text-leather-espresso/60 mt-2 font-medium"></p>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-2">Вариант заказа</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" id="mode-ready-btn" onclick="setOrderMode('ready')" class="p-3 rounded-2xl border-2 border-sage-dark bg-sage-light/60 text-left transition-all">
+                                <div class="text-sm font-semibold text-leather-espresso">Готовая модель</div>
+                                <div class="text-xs text-leather-espresso/70 mt-0.5">Пошив по базовому лекалу</div>
+                            </button>
+                            <button type="button" id="mode-custom-btn" onclick="setOrderMode('custom')" class="p-3 rounded-2xl border border-leather-sand bg-leather-cream text-left hover:border-sage-dark transition-all">
+                                <div class="text-sm font-semibold text-leather-espresso">Индивидуальный пошив</div>
+                                <div class="text-xs text-leather-cognac font-medium mt-0.5">+1 500 ₽ • цвет и гравировка на фото</div>
+                            </button>
+                        </div>
+
+                        <div id="custom-options-box" class="hidden mt-3 p-4 rounded-2xl bg-sage-light/45 border border-sage space-y-3">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label for="modal-initials-input" class="block text-xs font-semibold text-leather-espresso">Введите инициалы (до 6 символов)</label>
+                                    <span class="text-[11px] text-sage-dark font-medium">Отображаются на фото</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" id="modal-initials-input" maxlength="6" placeholder="Например: А.К." class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-sage text-sm font-serif font-bold tracking-widest uppercase focus:outline-none focus:border-sage-dark">
+                                    <button type="button" id="clear-initials-btn" onclick="clearInitials()" class="hidden px-3 py-2 rounded-xl bg-white border border-sage text-xs text-leather-espresso/75 hover:text-leather-espresso">
+                                        Очистить
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/85 border border-sage">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-leather-espresso/75">Нанесение инициалов</span>
+                                <span class="text-xs font-semibold text-sage-dark">Лазерная гравировка</span>
+                            </div>
+
+                            <div>
+                                <span class="block text-[11px] font-semibold uppercase tracking-wider text-leather-espresso/75 mb-1.5">Расположение на фото</span>
+                                <div class="grid grid-cols-3 gap-2" id="emboss-pos-buttons">
+                                    <button type="button" data-pos="center" onclick="setEmbossPosition('center')" class="pos-btn px-2.5 py-1.5 rounded-xl border-2 border-sage-dark bg-white text-xs font-semibold text-leather-espresso transition-all">
+                                        По центру
+                                    </button>
+                                    <button type="button" data-pos="corner" onclick="setEmbossPosition('corner')" class="pos-btn px-2.5 py-1.5 rounded-xl border border-sage bg-white/80 text-xs font-medium text-leather-espresso/80 hover:border-sage-dark transition-all">
+                                        В углу
+                                    </button>
+                                    <button type="button" data-pos="inside" onclick="setEmbossPosition('inside')" class="pos-btn px-2.5 py-1.5 rounded-xl border border-sage bg-white/80 text-xs font-medium text-leather-espresso/80 hover:border-sage-dark transition-all">
+                                        Внутри
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="modal-custom-notes" class="block text-xs font-semibold text-leather-espresso mb-1">Дополнительные пожелания к пошиву</label>
+                                <input type="text" id="modal-custom-notes" placeholder="Например: добавить карман для карт, добавить держатель для ручки" class="w-full px-3.5 py-2 rounded-xl bg-white border border-sage text-xs focus:outline-none focus:border-sage-dark">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-leather-espresso/80">Цвет кожи</span>
+                            <span id="modal-selected-color-name" class="text-xs font-semibold text-sage-dark">Тёплый коньяк</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2" id="modal-color-swatches"></div>
+                    </div>
+
+                    <form id="modal-order-form" class="space-y-3 pt-2 border-t border-leather-sand">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs uppercase tracking-wider text-leather-espresso/65 font-semibold">Итого к заказу:</span>
+                            <span id="modal-total-price" class="font-serif text-2xl font-bold text-leather-cognac"></span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="modal-name" required placeholder="Ваше имя *" class="w-full px-3.5 py-2.5 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
+                            <input type="text" id="modal-phone" required placeholder="Телефон или мессенджер *" class="w-full px-3.5 py-2.5 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-sage-dark text-white text-sm font-semibold hover:bg-leather-espresso transition-colors shadow-sm">
+                                Оформить заказ
+                            </button>
+                            <button type="button" onclick="transferToMainForm()" class="py-3 px-4 rounded-xl bg-leather-sand/80 text-leather-espresso text-xs font-semibold hover:bg-leather-sand transition-colors">
+                                В форму внизу
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="modal-order-success" class="hidden p-4 rounded-2xl bg-sage-light border border-sage-dark/30 text-sm text-leather-espresso"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const leatherColors = [
+            {
+                name: 'Тёплый коньяк',
+                hex: '#8C4A27',
+                overlay: 'rgba(198, 110, 48, 0.34)',
+                tint: 'rgba(140, 74, 39, 0.22)',
+                filter: 'sepia(0.28) saturate(1.25) brightness(1.02)'
+            },
+            {
+                name: 'Горький шоколад',
+                hex: '#3B2316',
+                overlay: 'rgba(68, 34, 18, 0.42)',
+                tint: 'rgba(42, 20, 10, 0.32)',
+                filter: 'sepia(0.35) saturate(1.1) brightness(0.84) contrast(1.06)'
+            },
+            {
+                name: 'Лесной мох',
+                hex: '#4A6B56',
+                overlay: 'rgba(74, 128, 92, 0.42)',
+                tint: 'rgba(54, 96, 68, 0.24)',
+                filter: 'hue-rotate(58deg) saturate(1.28) brightness(0.97)'
+            },
+            {
+                name: 'Графитовый чёрный',
+                hex: '#1F1F1F',
+                overlay: 'rgba(30, 32, 36, 0.46)',
+                tint: 'rgba(20, 22, 25, 0.38)',
+                filter: 'grayscale(0.75) contrast(1.12) brightness(0.78)'
+            }
+        ];
+
+        const ENGRAVING_METHOD_LABEL = 'Лазерная гравировка';
+
+        const positionLabels = {
+            center: 'по центру',
+            corner: 'в правом нижнем углу',
+            inside: 'на внутренней стороне'
+        };
+
+        const products = [
+            {
+                id: 1,
+                category: 'bags',
+                categoryName: 'Сумки',
+                title: 'Сумка кросс-боди «Колибри»',
+                basePrice: 8900,
+                priceLabel: '8 900 ₽',
+                description: 'Компактная сумка на регулируемом ремне. Вмещает телефон, портмоне, ключи и книгу.',
+                size: 'Размер: 22 × 16 × 7 см',
+                image: 'images/bags/bags1'
+            },
+            {
+                id: 2,
+                category: 'bags',
+                categoryName: 'Сумки',
+                title: 'Шопер из плотной кожи «Мята»',
+                basePrice: 11500,
+                priceLabel: '11 500 ₽',
+                description: 'Вместительная повседневная сумка для ноутбука 14", документов и покупок.',
+                size: 'Размер: 36 × 31 × 11 см',
+                image: 'images/bags/bags2'
+            },
+            {
+                id: 12,
+                category: 'bags',
+                categoryName: 'Сумки',
+                title: 'Поясная сумка «Нектар»',
+                basePrice: 7400,
+                priceLabel: '7 400 ₽',
+                description: 'Лёгкая модель для прогулок и поездок: удобно носить на поясе или через плечо.',
+                size: 'Размер: 24 × 13 × 6 см',
+                image: 'images/bags/bags3'
+            },
+            {
+                id: 13,
+                category: 'bags',
+                categoryName: 'Сумки',
+                title: 'Сумка-тоут «Ветка»',
+                basePrice: 10800,
+                priceLabel: '10 800 ₽',
+                description: 'Структурированная сумка с усиленным дном и внутренним карманом на молнии.',
+                size: 'Размер: 32 × 26 × 12 см',
+                image: 'images/bags/bags4'
+            },
+            {
+                id: 14,
+                category: 'bags',
+                categoryName: 'Сумки',
+                title: 'Дорожный саквояж «Маршрут»',
+                basePrice: 14900,
+                priceLabel: '14 900 ₽',
+                description: 'Вместительный кожаный саквояж для коротких поездок и командировок на выходные.',
+                size: 'Размер: 45 × 27 × 21 см',
+                image: 'images/bags/bags5'
+            },
+            {
+                id: 3,
+                category: 'wallets',
+                categoryName: 'Кошельки',
+                title: 'Портмоне классическое «Шалфей»',
+                basePrice: 4200,
+                priceLabel: '4 200 ₽',
+                description: 'Тонкий бифолд с отделением для купюр, 6 слотами для карт и карманом на кнопке.',
+                size: 'Размер: 11 × 9 см',
+                image: 'images/wallets/wallets1'
+            },
+            {
+                id: 4,
+                category: 'wallets',
+                categoryName: 'Кошельки',
+                title: 'Картхолдер «Лёгкость»',
+                basePrice: 1900,
+                priceLabel: '1 900 ₽',
+                description: 'Минималистичный кошелёк-футляр на 4 карты и сложённые купюры.',
+                size: 'Размер: 10 × 7.5 см',
+                image: 'images/wallets/wallets2'
+            },
+            {
+                id: 8,
+                category: 'wallets',
+                categoryName: 'Кошельки',
+                title: 'Кошелёк на молнии «Колибри»',
+                basePrice: 5400,
+                priceLabel: '5 400 ₽',
+                description: 'Надёжный кошелёк с круговой молнией, отделением для монет и 8 слотами для карт.',
+                size: 'Размер: 12 × 9.5 × 2 см',
+                image: 'images/wallets/wallets3'
+            },
+            {
+                id: 9,
+                category: 'wallets',
+                categoryName: 'Кошельки',
+                title: 'Трэвел-кошелёк «Горизонт»',
+                basePrice: 6100,
+                priceLabel: '6 100 ₽',
+                description: 'Вместительный кошелёк для поездок с отсеками под купюры разных валют, билеты и карты.',
+                size: 'Размер: 14 × 10 × 2 см',
+                image: 'images/wallets/wallets4'
+            },
+            {
+                id: 5,
+                category: 'notebooks',
+                categoryName: 'Блокноты',
+                title: 'Блокнот в кожаном переплёте «Колибри»',
+                basePrice: 3400,
+                priceLabel: '3 400 ₽',
+                description: 'Съёмная обложка из натуральной кожи со сменным блоком плотной бумаги в точку или линейку.',
+                size: 'Формат: A5 (21 × 15 см)',
+                image: 'images/notebooks/notebooks1'
+            },
+            {
+                id: 15,
+                category: 'notebooks',
+                categoryName: 'Блокноты',
+                title: 'Карманный ежедневник «Роса»',
+                basePrice: 2600,
+                priceLabel: '2 600 ₽',
+                description: 'Компактный кожаный ежедневник с эластичной застёжкой и петелькой для ручки.',
+                size: 'Формат: A6 (14.8 × 10.5 см)',
+                image: 'images/notebooks/notebooks2'
+            },
+            {
+                id: 16,
+                category: 'notebooks',
+                categoryName: 'Блокноты',
+                title: 'Трэвел-блокнот «Странник»',
+                basePrice: 3900,
+                priceLabel: '3 900 ₽',
+                description: 'Обложка для путевых заметок с внутренними кармашками под билеты, чеки и карты.',
+                size: 'Формат: A5 (21 × 15 см)',
+                image: 'images/notebooks/notebooks3'
+            },
+            {
+                id: 17,
+                category: 'notebooks',
+                categoryName: 'Блокноты',
+                title: 'Скетчбук в коже «Крыло»',
+                basePrice: 4100,
+                priceLabel: '4 100 ₽',
+                description: 'Плотная кремовая бумага 160 г/м² для набросков, зарисовок тушью и заметок.',
+                size: 'Формат: A5 (21 × 15 см)',
+                image: 'images/notebooks/notebooks4'
+            },
+            {
+                id: 18,
+                category: 'notebooks',
+                categoryName: 'Блокноты',
+                title: 'Деловой планер «Горизонт»',
+                basePrice: 4500,
+                priceLabel: '4 500 ₽',
+                description: 'Структурированный планер в кожаной обложке с закладкой-ляссе и отсеком для визиток.',
+                size: 'Формат: B5 (25 × 17.6 см)',
+                image: 'images/notebooks/notebooks5'
+            },
+            {
+                id: 6,
+                category: 'accessories',
+                categoryName: 'Аксессуары',
+                title: 'Обложка для паспорта',
+                basePrice: 2300,
+                priceLabel: '2 300 ₽',
+                description: 'Защитит главный документ в путешествиях. Внутри два дополнительных кармана для карт.',
+                size: 'Размер: 13.8 × 9.8 см',
+                image: 'images/accessories/accessories1'
+            },
+            {
+                id: 7,
+                category: 'accessories',
+                categoryName: 'Аксессуары',
+                title: 'Ключница-футляр «Гнездо»',
+                basePrice: 2100,
+                priceLabel: '2 100 ₽',
+                description: 'Аккуратный кожаный футляр на надёжном кольце, защищающий карманы и сумку от ключей.',
+                size: 'Размер: 11.5 × 6.5 см',
+                image: 'images/accessories/accessories2'
+            },
+            {
+                id: 10,
+                category: 'accessories',
+                categoryName: 'Аксессуары',
+                title: 'Ремень классический «Колибри»',
+                basePrice: 4600,
+                priceLabel: '4 600 ₽',
+                description: 'Плотный цельнокроеный кожаный ремень с надёжной металлической пряжкой и ручной обработкой края.',
+                size: 'Ширина: 3.5 см, длина под заказ',
+                image: 'images/accessories/accessories3'
+            },
+            {
+                id: 11,
+                category: 'accessories',
+                categoryName: 'Аксессуары',
+                title: 'Чехол для очков «Перо»',
+                basePrice: 2500,
+                priceLabel: '2 500 ₽',
+                description: 'Мягкий и прочный футляр из натуральной кожи для солнцезащитных очков и оптики.',
+                size: 'Размер: 16.5 × 7.5 см',
+                image: 'images/accessories/accessories4'
+            }
+        ];
+
+        const productsGrid = document.getElementById('products-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        let activeProduct = null;
+        let activeOrderMode = 'ready';
+        let activeColorIndex = 0;
+        let activeEmbossPos = 'center';
+        let customEmbossCoords = null;
+        let isDraggingEmboss = false;
+        let dragPointerId = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+        let lastFocusedElement = null;
+
+        function formatRub(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+        }
+
+        function escapeAttr(val) {
+            return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        const IMAGE_EXT_CANDIDATES = ['', '.jpg', '.jpeg', '.png', '.webp'];
+
+        function setSmartImageSrc(imgEl, basePath, titleText, categoryText) {
+            if (!imgEl) return;
+            imgEl.dataset.baseSrc = basePath;
+            imgEl.dataset.extIdx = '0';
+            imgEl.dataset.fallbackApplied = '0';
+            imgEl.onerror = function() {
+                handleSmartImageError(this, titleText, categoryText);
+            };
+            imgEl.src = basePath + IMAGE_EXT_CANDIDATES[0];
+        }
+
+        function handleSmartImageError(imgEl, titleText, categoryText) {
+            if (!imgEl) return;
+            const basePath = imgEl.dataset.baseSrc || imgEl.getAttribute('src') || '';
+            if (!/^(?:images\/(?:wallets?|accessories|bags|notebooks)\/)?(?:wallets?|accessories|bags|notebooks)\d*$/i.test(basePath)) {
+                applyImageFallback(imgEl, titleText, categoryText);
+                return;
+            }
+            const nextIdx = Number(imgEl.dataset.extIdx || '0') + 1;
+            if (nextIdx < IMAGE_EXT_CANDIDATES.length) {
+                imgEl.dataset.extIdx = String(nextIdx);
+                imgEl.src = basePath + IMAGE_EXT_CANDIDATES[nextIdx];
+                return;
+            }
+            applyImageFallback(imgEl, titleText, categoryText);
+        }
+
+        function applyImageFallback(imgEl, titleText, categoryText) {
+            if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+            imgEl.dataset.fallbackApplied = '1';
+            const fileName = imgEl.dataset.baseSrc || 'wallet';
+            const safeTitle = String(titleText || 'Изделие Kollibri').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeCat = String(categoryText || 'Мастерская кожи').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeFile = String(fileName).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                <defs>
+                    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#EFE8DC"/>
+                        <stop offset="100%" stop-color="#E3EFE6"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="600" fill="url(#bgGrad)"/>
+                <rect x="36" y="36" width="728" height="528" rx="28" fill="none" stroke="#8C4A27" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="10 8"/>
+                <circle cx="400" cy="215" r="58" fill="#8C4A27" fill-opacity="0.12"/>
+                <path d="M372 225 C386 196, 422 184, 444 196 C428 202, 418 214, 416 232 C404 226, 388 225, 372 225 Z" fill="#4A6B56"/>
+                <text x="400" y="312" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#3B2316">${safeTitle}</text>
+                <text x="400" y="354" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#4A6B56">${safeCat} • Путь к файлу: ${safeFile}</text>
+            </svg>`;
+            imgEl.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function renderProducts(filter = 'all') {
+            productsGrid.innerHTML = '';
+            let filtered = filter === 'all' ? [...products] : products.filter(p => p.category === filter);
+            if (filter === 'all') {
+                for (let i = filtered.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+                }
+            }
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'bg-leather-cream rounded-3xl overflow-hidden border border-leather-sand card-shadow transition-all duration-300 flex flex-col justify-between group cursor-pointer';
+                card.onclick = (e) => openProductModal(product.id, e.currentTarget);
+                card.innerHTML = `
+                    <div>
+                        <div class="h-60 bg-leather-sand relative overflow-hidden">
+                            <img src="${escapeAttr(product.image)}" alt="${escapeAttr(product.title)}" data-base-src="${escapeAttr(product.image)}" data-ext-idx="0" data-category="${escapeAttr(product.categoryName)}" onerror="handleSmartImageError(this, this.alt, this.dataset.category)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-leather-espresso shadow-sm">
+                                ${product.categoryName}
+                            </span>
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-leather-espresso/75 backdrop-blur-sm text-[11px] text-leather-cream">
+                                ${product.size}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl font-bold text-leather-espresso leading-snug group-hover:text-sage-dark transition-colors">${product.title}</h3>
+                            <p class="text-sm text-leather-espresso/75 mt-2.5 leading-relaxed">${product.description}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-leather-sand/60">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-leather-espresso/55 block">Стоимость</span>
+                            <span class="font-serif text-2xl font-bold text-leather-cognac">${product.priceLabel}</span>
+                        </div>
+                        <button type="button" onclick="event.stopPropagation(); openProductModal(${product.id}, this)" class="px-5 py-2.5 rounded-full bg-sage-dark text-white text-xs font-semibold hover:bg-leather-espresso transition-colors shadow-sm">
+                            Выбрать и заказать
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-sage-dark', 'text-white');
+                    b.classList.add('bg-sage-light', 'text-leather-espresso');
+                    b.setAttribute('aria-pressed', 'false');
+                });
+                btn.classList.add('active', 'bg-sage-dark', 'text-white');
+                btn.classList.remove('bg-sage-light', 'text-leather-espresso');
+                btn.setAttribute('aria-pressed', 'true');
+                renderProducts(btn.dataset.filter);
+            });
+        });
+
+        function renderColorSwatches() {
+            const container = document.getElementById('modal-color-swatches');
+            container.innerHTML = '';
+            leatherColors.forEach((col, idx) => {
+                const isSelected = idx === activeColorIndex;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `flex items-center gap-2.5 p-2 rounded-xl border text-left text-xs transition-all ${
+                    isSelected
+                        ? 'border-sage-dark bg-sage-light/70 font-semibold text-leather-espresso shadow-sm'
+                        : 'border-leather-sand bg-leather-cream text-leather-espresso/80 hover:border-sage'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-5 h-5 rounded-full shrink-0 border border-black/15" style="background-color: ${col.hex}"></span>
+                    <span class="truncate">${col.name}</span>
+                `;
+                btn.onclick = () => selectColor(idx);
+                container.appendChild(btn);
+            });
+        }
+
+        function clampEmbossCoords(xPct, yPct, wrapRect, stampBox) {
+            const halfW = stampBox.offsetWidth / 2;
+            const halfH = stampBox.offsetHeight / 2;
+            const padX = Math.min(8, Math.max(0, (wrapRect.width - stampBox.offsetWidth) / 2));
+            const padY = Math.min(8, Math.max(0, (wrapRect.height - stampBox.offsetHeight) / 2));
+
+            const minX = Math.min(wrapRect.width / 2, halfW + padX);
+            const maxX = Math.max(wrapRect.width / 2, wrapRect.width - halfW - padX);
+            const minY = Math.min(wrapRect.height / 2, halfH + padY);
+            const maxY = Math.max(wrapRect.height / 2, wrapRect.height - halfH - padY);
+
+            const pxX = (xPct / 100) * wrapRect.width;
+            const pxY = (yPct / 100) * wrapRect.height;
+
+            const clampedX = Math.min(maxX, Math.max(minX, pxX));
+            const clampedY = Math.min(maxY, Math.max(minY, pxY));
+
+            return {
+                xPct: wrapRect.width > 0 ? (clampedX / wrapRect.width) * 100 : 50,
+                yPct: wrapRect.height > 0 ? (clampedY / wrapRect.height) * 100 : 50
+            };
+        }
+
+        function getPositionSummaryText() {
+            if (customEmbossCoords) {
+                return `свободная позиция (${Math.round(customEmbossCoords.xPct)}%, ${Math.round(customEmbossCoords.yPct)}%)`;
+            }
+            return positionLabels[activeEmbossPos] || positionLabels.center;
+        }
+
+        function applyStampPlacement(stampBox) {
+            stampBox.classList.remove(
+                'top-1/2', 'left-1/2', '-translate-x-1/2', '-translate-y-1/2',
+                'bottom-14', 'right-4', 'top-4', 'left-4'
+            );
+
+            if (customEmbossCoords) {
+                stampBox.style.left = `${customEmbossCoords.xPct}%`;
+                stampBox.style.top = `${customEmbossCoords.yPct}%`;
+                stampBox.style.right = 'auto';
+                stampBox.style.bottom = 'auto';
+                stampBox.style.transform = 'translate(-50%, -50%)';
+                stampBox.setAttribute('aria-valuenow', String(Math.round((customEmbossCoords.xPct + customEmbossCoords.yPct) / 2)));
+                return;
+            }
+
+            stampBox.style.left = '';
+            stampBox.style.top = '';
+            stampBox.style.right = '';
+            stampBox.style.bottom = '';
+            stampBox.style.transform = '';
+
+            if (activeEmbossPos === 'corner') {
+                stampBox.classList.add('bottom-14', 'right-4');
+                stampBox.setAttribute('aria-valuenow', '80');
+            } else if (activeEmbossPos === 'inside') {
+                stampBox.classList.add('top-4', 'left-4');
+                stampBox.setAttribute('aria-valuenow', '20');
+            } else {
+                stampBox.classList.add('top-1/2', 'left-1/2', '-translate-x-1/2', '-translate-y-1/2');
+                stampBox.setAttribute('aria-valuenow', '50');
+            }
+        }
+
+        function updateInitialsPreview() {
+            const input = document.getElementById('modal-initials-input');
+            const clearBtn = document.getElementById('clear-initials-btn');
+            const stampBox = document.getElementById('modal-initials-preview');
+            const stampText = document.getElementById('modal-initials-preview-text');
+            const badge = document.getElementById('modal-initials-badge');
+
+            const rawVal = input.value.trim().toUpperCase();
+            clearBtn.classList.toggle('hidden', rawVal.length === 0);
+
+            if (rawVal.length > 0 && activeOrderMode !== 'custom') {
+                setOrderMode('custom');
+                return;
+            }
+
+            if (activeOrderMode !== 'custom' || rawVal.length === 0) {
+                stampBox.classList.add('hidden');
+                badge.classList.add('hidden');
+                syncBelowPhotoBadges();
+                return;
+            }
+
+            stampText.textContent = rawVal;
+
+            stampBox.classList.remove('hidden');
+            stampBox.classList.add('emboss-blind');
+            applyStampPlacement(stampBox);
+
+            badge.textContent = `${ENGRAVING_METHOD_LABEL}: ${rawVal}`;
+            badge.classList.remove('hidden');
+            syncBelowPhotoBadges();
+        }
+
+        function setEmbossPosition(pos, clearCustomCoords = true) {
+            activeEmbossPos = pos;
+            if (clearCustomCoords) {
+                customEmbossCoords = null;
+            }
+            document.querySelectorAll('.pos-btn').forEach(btn => {
+                const isActive = !customEmbossCoords && btn.dataset.pos === pos;
+                btn.className = isActive
+                    ? 'pos-btn px-2.5 py-1.5 rounded-xl border-2 border-sage-dark bg-white text-xs font-semibold text-leather-espresso transition-all'
+                    : 'pos-btn px-2.5 py-1.5 rounded-xl border border-sage bg-white/80 text-xs font-medium text-leather-espresso/80 hover:border-sage-dark transition-all';
+            });
+            updateInitialsPreview();
+        }
+
+        (function initEmbossDrag() {
+            const stampBox = document.getElementById('modal-initials-preview');
+            const imageWrap = document.getElementById('modal-image-wrap');
+            if (!stampBox || !imageWrap) return;
+
+            stampBox.addEventListener('pointerdown', (e) => {
+                if (stampBox.classList.contains('hidden')) return;
+                e.preventDefault();
+                e.stopPropagation();
+
+                const wrapRect = imageWrap.getBoundingClientRect();
+                const stampRect = stampBox.getBoundingClientRect();
+
+                if (!customEmbossCoords) {
+                    const centerX = stampRect.left + stampRect.width / 2 - wrapRect.left;
+                    const centerY = stampRect.top + stampRect.height / 2 - wrapRect.top;
+                    const rawXPct = wrapRect.width > 0 ? (centerX / wrapRect.width) * 100 : 50;
+                    const rawYPct = wrapRect.height > 0 ? (centerY / wrapRect.height) * 100 : 50;
+                    customEmbossCoords = clampEmbossCoords(rawXPct, rawYPct, wrapRect, stampBox);
+                    document.querySelectorAll('.pos-btn').forEach(btn => {
+                        btn.className = 'pos-btn px-2.5 py-1.5 rounded-xl border border-sage bg-white/80 text-xs font-medium text-leather-espresso/80 hover:border-sage-dark transition-all';
+                    });
+                    applyStampPlacement(stampBox);
+                }
+
+                const currentCenterX = wrapRect.left + (customEmbossCoords.xPct / 100) * wrapRect.width;
+                const currentCenterY = wrapRect.top + (customEmbossCoords.yPct / 100) * wrapRect.height;
+
+                isDraggingEmboss = true;
+                dragPointerId = e.pointerId;
+                dragOffsetX = e.clientX - currentCenterX;
+                dragOffsetY = e.clientY - currentCenterY;
+                stampBox.setPointerCapture(e.pointerId);
+            });
+
+            stampBox.addEventListener('pointermove', (e) => {
+                if (!isDraggingEmboss || e.pointerId !== dragPointerId || !customEmbossCoords) return;
+                const wrapRect = imageWrap.getBoundingClientRect();
+                const targetX = e.clientX - dragOffsetX - wrapRect.left;
+                const targetY = e.clientY - dragOffsetY - wrapRect.top;
+                const nextXPct = wrapRect.width > 0 ? (targetX / wrapRect.width) * 100 : 50;
+                const nextYPct = wrapRect.height > 0 ? (targetY / wrapRect.height) * 100 : 50;
+                customEmbossCoords = clampEmbossCoords(nextXPct, nextYPct, wrapRect, stampBox);
+                applyStampPlacement(stampBox);
+            });
+
+            stampBox.addEventListener('keydown', (e) => {
+                if (stampBox.classList.contains('hidden')) return;
+                const stepPct = e.shiftKey ? 8 : 3;
+                let dx = 0;
+                let dy = 0;
+                if (e.key === 'ArrowLeft') dx = -stepPct;
+                else if (e.key === 'ArrowRight') dx = stepPct;
+                else if (e.key === 'ArrowUp') dy = -stepPct;
+                else if (e.key === 'ArrowDown') dy = stepPct;
+                else return;
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                const wrapRect = imageWrap.getBoundingClientRect();
+                const stampRect = stampBox.getBoundingClientRect();
+                const baseX = customEmbossCoords
+                    ? customEmbossCoords.xPct
+                    : (wrapRect.width > 0 ? ((stampRect.left + stampRect.width / 2 - wrapRect.left) / wrapRect.width) * 100 : 50);
+                const baseY = customEmbossCoords
+                    ? customEmbossCoords.yPct
+                    : (wrapRect.height > 0 ? ((stampRect.top + stampRect.height / 2 - wrapRect.top) / wrapRect.height) * 100 : 50);
+
+                customEmbossCoords = clampEmbossCoords(baseX + dx, baseY + dy, wrapRect, stampBox);
+                document.querySelectorAll('.pos-btn').forEach(btn => {
+                    btn.className = 'pos-btn px-2.5 py-1.5 rounded-xl border border-sage bg-white/80 text-xs font-medium text-leather-espresso/80 hover:border-sage-dark transition-all';
+                });
+                applyStampPlacement(stampBox);
+            });
+
+            function endEmbossDrag(e) {
+                if (!isDraggingEmboss || e.pointerId !== dragPointerId) return;
+                isDraggingEmboss = false;
+                dragPointerId = null;
+                if (stampBox.hasPointerCapture(e.pointerId)) {
+                    stampBox.releasePointerCapture(e.pointerId);
+                }
+            }
+
+            stampBox.addEventListener('pointerup', endEmbossDrag);
+            stampBox.addEventListener('pointercancel', endEmbossDrag);
+        })();
+
+        function clearInitials() {
+            const input = document.getElementById('modal-initials-input');
+            input.value = '';
+            updateInitialsPreview();
+            input.focus();
+        }
+
+        document.getElementById('modal-initials-input').addEventListener('input', updateInitialsPreview);
+
+        function syncBelowPhotoBadges() {
+            const container = document.getElementById('modal-below-badges');
+            const colorBadge = document.getElementById('modal-color-badge');
+            const initialsBadge = document.getElementById('modal-initials-badge');
+            if (!container || !colorBadge || !initialsBadge) return;
+            const hasAny = !colorBadge.classList.contains('hidden') || !initialsBadge.classList.contains('hidden');
+            container.classList.toggle('hidden', !hasAny);
+        }
+
+        function updateModalImageColor() {
+            const img = document.getElementById('modal-product-image');
+            const colorOverlay = document.getElementById('modal-color-overlay');
+            const tintOverlay = document.getElementById('modal-tint-overlay');
+            const badge = document.getElementById('modal-color-badge');
+            const hint = document.getElementById('modal-preview-hint');
+            const chosenColor = leatherColors[activeColorIndex];
+
+            if (activeOrderMode === 'custom') {
+                img.style.filter = chosenColor.filter;
+                img.style.transform = 'none';
+                colorOverlay.style.backgroundColor = chosenColor.overlay;
+                colorOverlay.style.opacity = '1';
+                tintOverlay.style.backgroundColor = chosenColor.tint;
+                tintOverlay.style.opacity = '1';
+                badge.textContent = `Цвет кожи: ${chosenColor.name}`;
+                badge.classList.remove('hidden');
+                hint.textContent = 'Введите инициалы и выберите цвет кожи — лазерная гравировка сразу появится на фото.';
+            } else {
+                img.style.filter = 'none';
+                img.style.transform = 'none';
+                colorOverlay.style.opacity = '0';
+                tintOverlay.style.opacity = '0';
+                badge.classList.add('hidden');
+                hint.textContent = 'Выберите «Индивидуальный пошив», чтобы примерить цвет кожи и лазерную гравировку инициалов на фото.';
+            }
+            syncBelowPhotoBadges();
+            updateInitialsPreview();
+        }
+
+        function updateModalPrice() {
+            if (!activeProduct) return;
+            const total = activeOrderMode === 'custom' ? activeProduct.basePrice + 1500 : activeProduct.basePrice;
+            document.getElementById('modal-total-price').textContent = formatRub(total);
+        }
+
+        function setOrderMode(mode) {
+            activeOrderMode = mode;
+            const readyBtn = document.getElementById('mode-ready-btn');
+            const customBtn = document.getElementById('mode-custom-btn');
+            const customBox = document.getElementById('custom-options-box');
+
+            if (mode === 'custom') {
+                customBtn.className = 'p-3 rounded-2xl border-2 border-sage-dark bg-sage-light/60 text-left transition-all';
+                readyBtn.className = 'p-3 rounded-2xl border border-leather-sand bg-leather-cream text-left hover:border-sage-dark transition-all';
+                customBox.classList.remove('hidden');
+            } else {
+                readyBtn.className = 'p-3 rounded-2xl border-2 border-sage-dark bg-sage-light/60 text-left transition-all';
+                customBtn.className = 'p-3 rounded-2xl border border-leather-sand bg-leather-cream text-left hover:border-sage-dark transition-all';
+                customBox.classList.add('hidden');
+            }
+
+            updateModalPrice();
+            updateModalImageColor();
+            window.requestAnimationFrame(applyModalPhotoScroll);
+        }
+
+        function selectColor(idx) {
+            activeColorIndex = idx;
+            document.getElementById('modal-selected-color-name').textContent = leatherColors[idx].name;
+            renderColorSwatches();
+            updateModalImageColor();
+        }
+
+        function openProductModal(productId, triggerEl = null) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            lastFocusedElement = triggerEl || document.activeElement;
+            activeProduct = product;
+            activeOrderMode = 'ready';
+            activeColorIndex = 0;
+            customEmbossCoords = null;
+
+            document.getElementById('modal-category').textContent = product.categoryName;
+            document.getElementById('modal-title').textContent = product.title;
+            document.getElementById('modal-description').textContent = product.description;
+            document.getElementById('modal-size').textContent = product.size;
+            const modalImg = document.getElementById('modal-product-image');
+            modalImg.alt = product.title;
+            setSmartImageSrc(modalImg, product.image, product.title, product.categoryName);
+            document.getElementById('modal-selected-color-name').textContent = leatherColors[0].name;
+            document.getElementById('modal-initials-input').value = '';
+            document.getElementById('modal-custom-notes').value = '';
+            document.getElementById('modal-order-success').classList.add('hidden');
+
+            setEmbossPosition('center');
+            setOrderMode('ready');
+            renderColorSwatches();
+            updateModalPrice();
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            const scrollEl = document.getElementById('modal-scroll-container');
+            if (scrollEl) scrollEl.scrollTop = 0;
+            syncModalPhotoWithScroll();
+            document.getElementById('close-modal-btn').focus();
+        }
+
+        let modalScrollRaf = null;
+
+        function applyModalPhotoScroll() {
+            modalScrollRaf = null;
+            const scrollEl = document.getElementById('modal-scroll-container');
+            const stickyBox = document.getElementById('modal-sticky-photo');
+            const gridEl = document.getElementById('modal-content-grid');
+            if (!scrollEl || !stickyBox || !gridEl) return;
+
+            if (window.innerWidth < 768) {
+                stickyBox.style.transform = 'none';
+                return;
+            }
+
+            const scrollTop = Math.max(0, scrollEl.scrollTop || 0);
+            const maxTravel = Math.max(0, gridEl.offsetHeight - stickyBox.offsetHeight - 16);
+            const offsetY = Math.min(scrollTop, maxTravel);
+            stickyBox.style.transform = `translate3d(0, ${Math.round(offsetY)}px, 0)`;
+        }
+
+        function syncModalPhotoWithScroll() {
+            if (modalScrollRaf !== null) return;
+            modalScrollRaf = window.requestAnimationFrame(applyModalPhotoScroll);
+        }
+
+        document.getElementById('modal-scroll-container').addEventListener('scroll', syncModalPhotoWithScroll, { passive: true });
+        window.addEventListener('resize', syncModalPhotoWithScroll, { passive: true });
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            if (modal.classList.contains('hidden')) return;
+            if (modalScrollRaf !== null) {
+                window.cancelAnimationFrame(modalScrollRaf);
+                modalScrollRaf = null;
+            }
+            const stickyBox = document.getElementById('modal-sticky-photo');
+            if (stickyBox) stickyBox.style.transform = 'none';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+                lastFocusedElement = null;
+            }
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === 'product-modal') {
+                closeProductModal();
+            }
+        }
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeProductModal);
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('product-modal');
+            const isOpen = modal && !modal.classList.contains('hidden');
+            if (!isOpen) return;
+
+            if (e.key === 'Escape') {
+                closeProductModal();
+                return;
+            }
+
+            if (e.key === 'Tab') {
+                const focusable = Array.from(
+                    modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+                ).filter(el => el.offsetParent !== null);
+
+                if (focusable.length === 0) return;
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
+        function toggleMainInitialsRow() {
+            const modeSelect = document.getElementById('order-mode-select');
+            const isCustom = modeSelect.value.includes('Индивидуальный');
+            document.getElementById('main-initials-row').classList.toggle('hidden', !isCustom);
+        }
+
+        function updateMainFormPrice() {
+            const productSelect = document.getElementById('product-select');
+            const modeSelect = document.getElementById('order-mode-select');
+            const selectedProductOption = productSelect.options[productSelect.selectedIndex];
+            const selectedModeOption = modeSelect.options[modeSelect.selectedIndex];
+
+            const basePrice = Number(selectedProductOption?.dataset.price || 0);
+            const extraPrice = Number(selectedModeOption?.dataset.extra || 0);
+            document.getElementById('main-form-total').textContent = formatRub(basePrice + extraPrice);
+            toggleMainInitialsRow();
+        }
+
+        document.getElementById('product-select').addEventListener('change', updateMainFormPrice);
+        document.getElementById('order-mode-select').addEventListener('change', updateMainFormPrice);
+
+        function transferToMainForm() {
+            if (!activeProduct) return;
+            const mainSelect = document.getElementById('product-select');
+            if (mainSelect) {
+                for (let i = 0; i < mainSelect.options.length; i++) {
+                    if (mainSelect.options[i].value === activeProduct.title) {
+                        mainSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            const modeSelect = document.getElementById('order-mode-select');
+            if (modeSelect) {
+                modeSelect.value = activeOrderMode === 'custom' ? 'Индивидуальный пошив (+1 500 ₽)' : 'Готовая модель';
+            }
+            const colorSelect = document.getElementById('color-select');
+            if (colorSelect && leatherColors[activeColorIndex]) {
+                colorSelect.value = leatherColors[activeColorIndex].name;
+            }
+
+            const modalInitialsEl = document.getElementById('modal-initials-input');
+            const initialsVal = modalInitialsEl ? modalInitialsEl.value.trim().toUpperCase() : '';
+            const mainInitialsEl = document.getElementById('main-initials-input');
+            if (mainInitialsEl) mainInitialsEl.value = initialsVal;
+
+            const modalNotesEl = document.getElementById('modal-custom-notes');
+            const notes = modalNotesEl ? modalNotesEl.value.trim() : '';
+            const posNote = (activeOrderMode === 'custom' && initialsVal) ? `${ENGRAVING_METHOD_LABEL}, расположение: ${getPositionSummaryText()}` : '';
+            const combinedNotes = [posNote, notes].filter(Boolean).join('. ');
+            const orderCommentEl = document.getElementById('order-comment');
+            if (combinedNotes && orderCommentEl) {
+                orderCommentEl.value = combinedNotes;
+            }
+
+            updateMainFormPrice();
+            closeProductModal();
+            const orderSection = document.getElementById('order');
+            if (orderSection) orderSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.getElementById('modal-order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!activeProduct) return;
+
+            const name = document.getElementById('modal-name').value.trim();
+            const phone = document.getElementById('modal-phone').value.trim();
+            const colorName = leatherColors[activeColorIndex].name;
+            const modeText = activeOrderMode === 'custom' ? 'Индивидуальный пошив' : 'Готовая модель';
+            const totalPrice = formatRub(activeOrderMode === 'custom' ? activeProduct.basePrice + 1500 : activeProduct.basePrice);
+            const initialsVal = document.getElementById('modal-initials-input').value.trim().toUpperCase();
+            const notes = document.getElementById('modal-custom-notes').value.trim();
+
+            const initialsLine = (activeOrderMode === 'custom' && initialsVal)
+                ? `${ENGRAVING_METHOD_LABEL} инициалов: <strong>${initialsVal}</strong> (${getPositionSummaryText()}).<br>`
+                : '';
+
+            const successBox = document.getElementById('modal-order-success');
+            successBox.innerHTML = `
+                <strong>${name}, заказ оформлен!</strong><br>
+                Изделие: «${activeProduct.title}» (${modeText}, цвет: ${colorName}) — <strong>${totalPrice}</strong>.<br>
+                ${initialsLine}
+                ${notes ? `Пожелания: ${notes}<br>` : ''}
+                Свяжемся с вами по контакту <strong>${phone}</strong>.
+            `;
+            successBox.classList.remove('hidden');
+            this.reset();
+            customEmbossCoords = null;
+            document.getElementById('modal-initials-input').value = '';
+            document.getElementById('modal-custom-notes').value = '';
+            setEmbossPosition('center');
+            setOrderMode('ready');
+            selectColor(0);
+        });
+
+        document.getElementById('order-form').addEventListener('input', () => {
+            const successBox = document.getElementById('order-success');
+            if (successBox && !successBox.classList.contains('hidden')) {
+                successBox.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const productSelect = document.getElementById('product-select');
+            const modeSelect = document.getElementById('order-mode-select');
+            const product = productSelect.value;
+            const mode = modeSelect.value;
+            const color = document.getElementById('color-select').value;
+            const initialsVal = document.getElementById('main-initials-input').value.trim().toUpperCase();
+            const comment = document.getElementById('order-comment').value.trim();
+
+            const basePrice = Number(productSelect.options[productSelect.selectedIndex]?.dataset.price || 0);
+            const extraPrice = Number(modeSelect.options[modeSelect.selectedIndex]?.dataset.extra || 0);
+            const totalText = formatRub(basePrice + extraPrice);
+
+            const initialsPart = (mode.includes('Индивидуальный') && initialsVal)
+                ? `, инициалы: ${initialsVal} (${ENGRAVING_METHOD_LABEL})`
+                : '';
+
+            const successBox = document.getElementById('order-success');
+            const successDetails = document.getElementById('success-details');
+            successDetails.textContent = `${name}, вы выбрали: «${product}» (${mode}, цвет кожи: ${color}${initialsPart}, стоимость: ${totalText})${comment ? `. Пожелания: ${comment}` : ''}. Мы свяжемся с вами по контакту ${phone} в ближайшее время.`;
+
+            successBox.classList.remove('hidden');
+            this.reset();
+            document.getElementById('main-initials-input').value = '';
+            updateMainFormPrice();
+        });
+
+        function openAboutInFooter(e) {
+            if (e) e.preventDefault();
+            const aboutEl = document.getElementById('about-footer');
+            if (aboutEl) {
+                aboutEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        renderProducts('all');
+        updateMainFormPrice();
+    </script>
+</body>
+</html>
