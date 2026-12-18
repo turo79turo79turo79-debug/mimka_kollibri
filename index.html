@@ -91,7 +91,7 @@
 <body class="font-sans antialiased selection:bg-sage selection:text-leather-espresso">
 
     <!-- Шапка сайта в лёгком зелёном цвете -->
-    <header class="sticky top-0 z-50 bg-sage-light/95 backdrop-blur-md border-b border-sage shadow-sm">
+    <header class="sticky top-0 z-50 bg-[#EAF2EC]/95 backdrop-blur-md border-b border-sage shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-32">
                 <a href="#" class="self-end pb-2.5 flex flex-col items-start group">
@@ -127,7 +127,7 @@
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden bg-sage-light border-b border-sage px-4 pt-2 pb-5 space-y-3">
+        <div id="mobile-menu" class="hidden md:hidden bg-[#EAF2EC] border-b border-sage px-4 pt-2 pb-5 space-y-3">
             <a href="#catalog" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">Каталог</a>
             <a href="#about-footer" onclick="openAboutInFooter(event)" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">О нас</a>
             <a href="#contacts-footer" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">Контакты</a>
@@ -426,7 +426,7 @@
     <!-- Интерактивное модальное окно товара -->
     <div id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-leather-espresso/60 backdrop-blur-sm p-4" onclick="handleBackdropClick(event)">
         <div id="modal-scroll-container" class="bg-white rounded-3xl max-w-3xl w-full border border-sage shadow-2xl relative max-h-[92vh] overflow-y-auto" onclick="event.stopPropagation()">
-            <div class="sticky top-0 z-20 flex justify-end px-4 pt-4 pointer-events-none">
+            <div class="sticky top-0 z-30 flex justify-end px-4 pt-4 pointer-events-none">
                 <button id="close-modal-btn" type="button" aria-label="Закрыть окно" class="pointer-events-auto w-10 h-10 rounded-full bg-white/95 text-leather-espresso hover:bg-sage-light flex items-center justify-center shadow-md border border-leather-sand transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
@@ -1317,11 +1317,6 @@
             const stickyBox = document.getElementById('modal-sticky-photo');
             const gridEl = document.getElementById('modal-content-grid');
             if (!scrollEl || !stickyBox || !gridEl) return;
-
-            if (window.innerWidth < 768) {
-                stickyBox.style.transform = 'none';
-                return;
-            }
 
             const scrollTop = Math.max(0, scrollEl.scrollTop || 0);
             const maxTravel = Math.max(0, gridEl.offsetHeight - stickyBox.offsetHeight - 16);
