@@ -112,6 +112,7 @@
 
                 <nav class="hidden md:flex items-center space-x-8">
                     <a href="#catalog" class="text-sm font-medium text-leather-espresso hover:text-sage-dark transition-colors">Каталог</a>
+                    <a href="#blog" class="text-sm font-medium text-leather-espresso hover:text-sage-dark transition-colors">Блог</a>
                     <a href="#about-footer" onclick="openAboutInFooter(event)" class="text-sm font-medium text-leather-espresso hover:text-sage-dark transition-colors">О нас</a>
                     <a href="#contacts-footer" class="text-sm font-medium text-leather-espresso hover:text-sage-dark transition-colors">Контакты</a>
                     <a href="#order" class="px-5 py-2.5 rounded-full bg-sage-dark text-white text-sm font-medium hover:bg-leather-espresso transition-colors shadow-sm">
@@ -129,6 +130,7 @@
 
         <div id="mobile-menu" class="hidden md:hidden bg-[#EAF2EC] border-b border-sage px-4 pt-2 pb-5 space-y-3">
             <a href="#catalog" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">Каталог</a>
+            <a href="#blog" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">Блог</a>
             <a href="#about-footer" onclick="openAboutInFooter(event)" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">О нас</a>
             <a href="#contacts-footer" class="block py-2 text-base font-medium text-leather-espresso hover:text-sage-dark">Контакты</a>
             <a href="#order" class="block text-center py-2.5 rounded-full bg-sage-dark text-white text-sm font-medium">Заказать изделие</a>
@@ -253,6 +255,44 @@
         </div>
     </section>
 
+    <!-- Блог мастерской -->
+    <section id="blog" class="py-16 sm:py-24 bg-white/70 border-t border-leather-sand">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs uppercase tracking-[0.2em] text-sage-dark font-semibold">Заметки мастера</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-leather-espresso mt-2">Блог</h2>
+            </div>
+
+            <article class="bg-leather-cream rounded-3xl overflow-hidden border border-leather-sand card-shadow grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div class="md:col-span-5 bg-leather-sand relative overflow-hidden min-h-[260px]">
+                    <img src="images/blog" alt="Вдохновение на природе — блог мастерской Kollibri" data-base-src="images/blog" data-ext-idx="0" data-category="Блог" onerror="handleSmartImageError(this, this.alt, this.dataset.category)" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-4">
+                    <div class="flex items-center gap-3 text-xs text-sage-dark font-semibold uppercase tracking-wider">
+                        <span>21 декабря 2026</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-sage-dark/50"></span>
+                        <span>О ремесле</span>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-leather-espresso leading-snug">
+                        Почему мы шьём только вручную: секрет седельного шва
+                    </h3>
+                    <p class="text-sm sm:text-base text-leather-espresso/80 leading-relaxed">
+                        В машинном шве две нити просто переплетаются между собой — стоит одной порваться, и строчка расходится. В мастерской «Kollibri» мы используем классический седельный шов двумя иглами и вощёной нитью. Каждый стежок образует самостоятельный узел: даже если один участок со временем перетрётся, соседние останутся на месте, а изделие прослужит долгие годы.
+                    </p>
+                    <p class="text-sm text-leather-espresso/75 leading-relaxed">
+                        На одно изделие уходит от нескольких часов до пары дней кропотливой работы, но именно так рождается та самая вещь с характером, которая с возрастом становится только красивее.
+                    </p>
+                    <div class="pt-2">
+                        <a href="#catalog" class="inline-flex items-center gap-2 text-sm font-semibold text-sage-dark hover:text-leather-espresso transition-colors">
+                            Смотреть изделия в каталоге
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <!-- Нижняя форма заказа в теле сайта -->
     <section id="order" class="py-16 sm:py-24 bg-sage-light/50 border-t border-sage">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -278,32 +318,32 @@
                             <label for="order-mode-select" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Формат исполнения</label>
                             <select id="order-mode-select" class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
                                 <option value="Готовая модель" data-extra="0">Готовая модель</option>
-                                <option value="Индивидуальный пошив (+1 500 ₽)" data-extra="1500">Индивидуальный пошив (+1 500 ₽)</option>
+                                <option value="Индивидуальный пошив (+45 ₾)" data-extra="45">Индивидуальный пошив (+45 ₾)</option>
                             </select>
                         </div>
                         <div>
                             <label for="product-select" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Выберите изделие *</label>
                             <select id="product-select" class="w-full px-4 py-3 rounded-xl bg-leather-cream border border-leather-sand focus:border-sage-dark focus:outline-none text-sm">
-                                <option value="Сумка «Колибри» 1" data-price="8900">Сумка «Колибри» 1 — 8 900 ₽</option>
-                                <option value="Сумка «Колибри» 2" data-price="11500">Сумка «Колибри» 2 — 11 500 ₽</option>
-                                <option value="Сумка «Колибри» 3" data-price="7400">Сумка «Колибри» 3 — 7 400 ₽</option>
-                                <option value="Сумка «Колибри» 4" data-price="10800">Сумка «Колибри» 4 — 10 800 ₽</option>
-                                <option value="Сумка «Колибри» 5" data-price="14900">Сумка «Колибри» 5 — 14 900 ₽</option>
-                                <option value="Кошелёк «Колибри» 1" data-price="4200">Кошелёк «Колибри» 1 — 4 200 ₽</option>
-                                <option value="Кошелёк «Колибри» 2" data-price="1900">Кошелёк «Колибри» 2 — 1 900 ₽</option>
-                                <option value="Кошелёк «Колибри» 3" data-price="5400">Кошелёк «Колибри» 3 — 5 400 ₽</option>
-                                <option value="Кошелёк «Колибри» 4" data-price="6100">Кошелёк «Колибри» 4 — 6 100 ₽</option>
-                                <option value="Кошелёк «Колибри» 5" data-price="4900">Кошелёк «Колибри» 5 — 4 900 ₽</option>
-                                <option value="Блокнот «Колибри» 1" data-price="3400">Блокнот «Колибри» 1 — 3 400 ₽</option>
-                                <option value="Блокнот «Колибри» 2" data-price="2600">Блокнот «Колибри» 2 — 2 600 ₽</option>
-                                <option value="Блокнот «Колибри» 3" data-price="3900">Блокнот «Колибри» 3 — 3 900 ₽</option>
-                                <option value="Блокнот «Колибри» 4" data-price="4100">Блокнот «Колибри» 4 — 4 100 ₽</option>
-                                <option value="Блокнот «Колибри» 5" data-price="4500">Блокнот «Колибри» 5 — 4 500 ₽</option>
-                                <option value="Аксессуары «Колибри» 1" data-price="2300">Аксессуары «Колибри» 1 — 2 300 ₽</option>
-                                <option value="Аксессуары «Колибри» 2" data-price="2100">Аксессуары «Колибри» 2 — 2 100 ₽</option>
-                                <option value="Аксессуары «Колибри» 3" data-price="4600">Аксессуары «Колибри» 3 — 4 600 ₽</option>
-                                <option value="Аксессуары «Колибри» 4" data-price="2500">Аксессуары «Колибри» 4 — 2 500 ₽</option>
-                                <option value="Аксессуары «Колибри» 5" data-price="2900">Аксессуары «Колибри» 5 — 2 900 ₽</option>
+                                <option value="Сумка «Колибри» 1" data-price="275">Сумка «Колибри» 1 — 275 ₾</option>
+                                <option value="Сумка «Колибри» 2" data-price="355">Сумка «Колибри» 2 — 355 ₾</option>
+                                <option value="Сумка «Колибри» 3" data-price="230">Сумка «Колибри» 3 — 230 ₾</option>
+                                <option value="Сумка «Колибри» 4" data-price="335">Сумка «Колибри» 4 — 335 ₾</option>
+                                <option value="Сумка «Колибри» 5" data-price="465">Сумка «Колибри» 5 — 465 ₾</option>
+                                <option value="Кошелёк «Колибри» 1" data-price="130">Кошелёк «Колибри» 1 — 130 ₾</option>
+                                <option value="Кошелёк «Колибри» 2" data-price="60">Кошелёк «Колибри» 2 — 60 ₾</option>
+                                <option value="Кошелёк «Колибри» 3" data-price="170">Кошелёк «Колибри» 3 — 170 ₾</option>
+                                <option value="Кошелёк «Колибри» 4" data-price="190">Кошелёк «Колибри» 4 — 190 ₾</option>
+                                <option value="Кошелёк «Колибри» 5" data-price="150">Кошелёк «Колибри» 5 — 150 ₾</option>
+                                <option value="Блокнот «Колибри» 1" data-price="105">Блокнот «Колибри» 1 — 105 ₾</option>
+                                <option value="Блокнот «Колибри» 2" data-price="80">Блокнот «Колибри» 2 — 80 ₾</option>
+                                <option value="Блокнот «Колибри» 3" data-price="120">Блокнот «Колибри» 3 — 120 ₾</option>
+                                <option value="Блокнот «Колибри» 4" data-price="125">Блокнот «Колибри» 4 — 125 ₾</option>
+                                <option value="Блокнот «Колибри» 5" data-price="140">Блокнот «Колибри» 5 — 140 ₾</option>
+                                <option value="Аксессуары «Колибри» 1" data-price="70">Аксессуары «Колибри» 1 — 70 ₾</option>
+                                <option value="Аксессуары «Колибри» 2" data-price="65">Аксессуары «Колибри» 2 — 65 ₾</option>
+                                <option value="Аксессуары «Колибри» 3" data-price="145">Аксессуары «Колибри» 3 — 145 ₾</option>
+                                <option value="Аксессуары «Колибри» 4" data-price="80">Аксессуары «Колибри» 4 — 80 ₾</option>
+                                <option value="Аксессуары «Колибри» 5" data-price="90">Аксессуары «Колибри» 5 — 90 ₾</option>
                             </select>
                         </div>
                         <div id="main-color-wrapper" class="hidden">
@@ -318,7 +358,7 @@
                     </div>
 
                     <!-- Поле инициалов и лазерной гравировки в нижней форме -->
-                    <div id="main-initials-row" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-5 p-4 rounded-2xl bg-sage-light/45 border border-sage">
+                    <div id="main-initials-row" class="hidden grid-cols-1 sm:grid-cols-2 gap-5 p-4 rounded-2xl bg-sage-light/45 border border-sage">
                         <div>
                             <label for="main-initials-input" class="block text-xs font-semibold uppercase tracking-wider text-leather-espresso/80 mb-1.5">Инициалы для гравировки</label>
                             <input type="text" id="main-initials-input" maxlength="6" placeholder="Например: А.К. или M.V." class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage focus:border-sage-dark focus:outline-none text-sm uppercase">
@@ -339,7 +379,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
                         <div>
                             <span class="text-xs uppercase tracking-wider text-leather-espresso/65 font-semibold block">Предварительная стоимость</span>
-                            <span id="main-form-total" class="font-serif text-2xl font-bold text-leather-cognac">8 900 ₽</span>
+                            <span id="main-form-total" class="font-serif text-2xl font-bold text-leather-cognac">275 ₾</span>
                         </div>
                         <button type="submit" class="sm:min-w-[260px] py-4 px-6 rounded-xl bg-sage-dark text-white font-semibold text-sm hover:bg-leather-espresso transition-colors shadow-md">
                             Отправить заявку мастеру
@@ -437,7 +477,7 @@
             <div id="modal-content-grid" class="grid grid-cols-1 md:grid-cols-12 items-start -mt-14">
                 <div id="modal-sticky-photo" class="md:col-span-5 z-10 bg-leather-sand rounded-2xl overflow-hidden flex flex-col justify-between">
                     <div id="modal-image-wrap" class="w-full h-64 sm:h-72 relative overflow-hidden">
-                        <img id="modal-product-image" src="" alt="" class="w-full h-full object-cover">
+                        <img id="modal-product-image" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Предпросмотр изделия Kollibri" class="w-full h-full object-cover">
                         <div id="modal-color-overlay"></div>
                         <div id="modal-tint-overlay"></div>
 
@@ -446,7 +486,7 @@
                         </div>
                     </div>
                     <div class="p-3.5 bg-leather-cream border-t border-leather-sand space-y-2.5">
-                        <div id="modal-below-badges" class="hidden flex flex-wrap gap-1.5">
+                        <div id="modal-below-badges" class="hidden flex-wrap gap-1.5">
                             <span id="modal-color-badge" class="hidden px-3 py-1 rounded-full bg-leather-espresso/85 text-leather-cream text-[11px] font-medium">
                                 Цвет кожи: Тёплый коньяк
                             </span>
@@ -477,7 +517,7 @@
                             </button>
                             <button type="button" id="mode-custom-btn" onclick="setOrderMode('custom')" class="p-3 rounded-2xl border border-leather-sand bg-leather-cream text-left hover:border-sage-dark transition-all">
                                 <div class="text-sm font-semibold text-leather-espresso">Индивидуальный пошив</div>
-                                <div class="text-xs text-leather-cognac font-medium mt-0.5">+1 500 ₽ • цвет и гравировка на фото</div>
+                                <div class="text-xs text-leather-cognac font-medium mt-0.5">+45 ₾ • цвет и гравировка на фото</div>
                             </button>
                         </div>
 
@@ -601,8 +641,8 @@
                 category: 'bags',
                 categoryName: 'Сумки',
                 title: 'Сумка «Колибри» 1',
-                basePrice: 8900,
-                priceLabel: '8 900 ₽',
+                basePrice: 275,
+                priceLabel: '275 ₾',
                 description: 'Сумка из кожи.',
                 size: 'Размер: 22 × 16 × 7 см',
                 image: 'images/bags/bags1'
@@ -612,8 +652,8 @@
                 category: 'bags',
                 categoryName: 'Сумки',
                 title: 'Сумка «Колибри» 2',
-                basePrice: 11500,
-                priceLabel: '11 500 ₽',
+                basePrice: 355,
+                priceLabel: '355 ₾',
                 description: 'Сумка из кожи.',
                 size: 'Размер: 36 × 31 × 11 см',
                 image: 'images/bags/bags2'
@@ -623,8 +663,8 @@
                 category: 'bags',
                 categoryName: 'Сумки',
                 title: 'Сумка «Колибри» 3',
-                basePrice: 7400,
-                priceLabel: '7 400 ₽',
+                basePrice: 230,
+                priceLabel: '230 ₾',
                 description: 'Сумка из кожи.',
                 size: 'Размер: 24 × 13 × 6 см',
                 image: 'images/bags/bags3'
@@ -634,8 +674,8 @@
                 category: 'bags',
                 categoryName: 'Сумки',
                 title: 'Сумка «Колибри» 4',
-                basePrice: 10800,
-                priceLabel: '10 800 ₽',
+                basePrice: 335,
+                priceLabel: '335 ₾',
                 description: 'Сумка из кожи.',
                 size: 'Размер: 32 × 26 × 12 см',
                 image: 'images/bags/bags4'
@@ -645,8 +685,8 @@
                 category: 'bags',
                 categoryName: 'Сумки',
                 title: 'Сумка «Колибри» 5',
-                basePrice: 14900,
-                priceLabel: '14 900 ₽',
+                basePrice: 465,
+                priceLabel: '465 ₾',
                 description: 'Сумка из кожи.',
                 size: 'Размер: 45 × 27 × 21 см',
                 image: 'images/bags/bags5'
@@ -656,8 +696,8 @@
                 category: 'wallets',
                 categoryName: 'Кошельки',
                 title: 'Кошелёк «Колибри» 1',
-                basePrice: 4200,
-                priceLabel: '4 200 ₽',
+                basePrice: 130,
+                priceLabel: '130 ₾',
                 description: 'Кошелёк из кожи.',
                 size: 'Размер: 11 × 9 см',
                 image: 'images/wallets/wallets1'
@@ -667,8 +707,8 @@
                 category: 'wallets',
                 categoryName: 'Кошельки',
                 title: 'Кошелёк «Колибри» 2',
-                basePrice: 1900,
-                priceLabel: '1 900 ₽',
+                basePrice: 60,
+                priceLabel: '60 ₾',
                 description: 'Кошелёк из кожи.',
                 size: 'Размер: 10 × 7.5 см',
                 image: 'images/wallets/wallets2'
@@ -678,8 +718,8 @@
                 category: 'wallets',
                 categoryName: 'Кошельки',
                 title: 'Кошелёк «Колибри» 3',
-                basePrice: 5400,
-                priceLabel: '5 400 ₽',
+                basePrice: 170,
+                priceLabel: '170 ₾',
                 description: 'Кошелёк из кожи.',
                 size: 'Размер: 12 × 9.5 × 2 см',
                 image: 'images/wallets/wallets3'
@@ -689,8 +729,8 @@
                 category: 'wallets',
                 categoryName: 'Кошельки',
                 title: 'Кошелёк «Колибри» 4',
-                basePrice: 6100,
-                priceLabel: '6 100 ₽',
+                basePrice: 190,
+                priceLabel: '190 ₾',
                 description: 'Кошелёк из кожи.',
                 size: 'Размер: 14 × 10 × 2 см',
                 image: 'images/wallets/wallets4'
@@ -700,8 +740,8 @@
                 category: 'wallets',
                 categoryName: 'Кошельки',
                 title: 'Кошелёк «Колибри» 5',
-                basePrice: 4900,
-                priceLabel: '4 900 ₽',
+                basePrice: 150,
+                priceLabel: '150 ₾',
                 description: 'Кошелёк из кожи.',
                 size: 'Размер: 11.5 × 9.5 см',
                 image: 'images/wallets/wallets5'
@@ -711,8 +751,8 @@
                 category: 'notebooks',
                 categoryName: 'Блокноты',
                 title: 'Блокнот «Колибри» 1',
-                basePrice: 3400,
-                priceLabel: '3 400 ₽',
+                basePrice: 105,
+                priceLabel: '105 ₾',
                 description: 'Блокнот из кожи.',
                 size: 'Формат: A5 (21 × 15 см)',
                 image: 'images/notebooks/notebooks1'
@@ -722,8 +762,8 @@
                 category: 'notebooks',
                 categoryName: 'Блокноты',
                 title: 'Блокнот «Колибри» 2',
-                basePrice: 2600,
-                priceLabel: '2 600 ₽',
+                basePrice: 80,
+                priceLabel: '80 ₾',
                 description: 'Блокнот из кожи.',
                 size: 'Формат: A6 (14.8 × 10.5 см)',
                 image: 'images/notebooks/notebooks2'
@@ -733,8 +773,8 @@
                 category: 'notebooks',
                 categoryName: 'Блокноты',
                 title: 'Блокнот «Колибри» 3',
-                basePrice: 3900,
-                priceLabel: '3 900 ₽',
+                basePrice: 120,
+                priceLabel: '120 ₾',
                 description: 'Блокнот из кожи.',
                 size: 'Формат: A5 (21 × 15 см)',
                 image: 'images/notebooks/notebooks3'
@@ -744,8 +784,8 @@
                 category: 'notebooks',
                 categoryName: 'Блокноты',
                 title: 'Блокнот «Колибри» 4',
-                basePrice: 4100,
-                priceLabel: '4 100 ₽',
+                basePrice: 125,
+                priceLabel: '125 ₾',
                 description: 'Блокнот из кожи.',
                 size: 'Формат: A5 (21 × 15 см)',
                 image: 'images/notebooks/notebooks4'
@@ -755,8 +795,8 @@
                 category: 'notebooks',
                 categoryName: 'Блокноты',
                 title: 'Блокнот «Колибри» 5',
-                basePrice: 4500,
-                priceLabel: '4 500 ₽',
+                basePrice: 140,
+                priceLabel: '140 ₾',
                 description: 'Блокнот из кожи.',
                 size: 'Формат: B5 (25 × 17.6 см)',
                 image: 'images/notebooks/notebooks5'
@@ -766,8 +806,8 @@
                 category: 'accessories',
                 categoryName: 'Аксессуары',
                 title: 'Аксессуары «Колибри» 1',
-                basePrice: 2300,
-                priceLabel: '2 300 ₽',
+                basePrice: 70,
+                priceLabel: '70 ₾',
                 description: 'Аксессуары из кожи.',
                 size: 'Размер: 13.8 × 9.8 см',
                 image: 'images/accessories/accessories1'
@@ -777,8 +817,8 @@
                 category: 'accessories',
                 categoryName: 'Аксессуары',
                 title: 'Аксессуары «Колибри» 2',
-                basePrice: 2100,
-                priceLabel: '2 100 ₽',
+                basePrice: 65,
+                priceLabel: '65 ₾',
                 description: 'Аксессуары из кожи.',
                 size: 'Размер: 11.5 × 6.5 см',
                 image: 'images/accessories/accessories2'
@@ -788,8 +828,8 @@
                 category: 'accessories',
                 categoryName: 'Аксессуары',
                 title: 'Аксессуары «Колибри» 3',
-                basePrice: 4600,
-                priceLabel: '4 600 ₽',
+                basePrice: 145,
+                priceLabel: '145 ₾',
                 description: 'Аксессуары из кожи.',
                 size: 'Ширина: 3.5 см, длина под заказ',
                 image: 'images/accessories/accessories3'
@@ -799,8 +839,8 @@
                 category: 'accessories',
                 categoryName: 'Аксессуары',
                 title: 'Аксессуары «Колибри» 4',
-                basePrice: 2500,
-                priceLabel: '2 500 ₽',
+                basePrice: 80,
+                priceLabel: '80 ₾',
                 description: 'Аксессуары из кожи.',
                 size: 'Размер: 16.5 × 7.5 см',
                 image: 'images/accessories/accessories4'
@@ -810,8 +850,8 @@
                 category: 'accessories',
                 categoryName: 'Аксессуары',
                 title: 'Аксессуары «Колибри» 5',
-                basePrice: 2900,
-                priceLabel: '2 900 ₽',
+                basePrice: 90,
+                priceLabel: '90 ₾',
                 description: 'Аксессуары из кожи.',
                 size: 'Размер: 14 × 10 см',
                 image: 'images/accessories/accessories5'
@@ -833,7 +873,7 @@
         let lastFocusedElement = null;
 
         function formatRub(amount) {
-            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₾';
         }
 
         function escapeAttr(val) {
@@ -856,7 +896,7 @@
         function handleSmartImageError(imgEl, titleText, categoryText) {
             if (!imgEl) return;
             const basePath = imgEl.dataset.baseSrc || imgEl.getAttribute('src') || '';
-            if (!/^(?:images\/(?:wallets?|accessories|bags|notebooks)\/)?(?:wallets?|accessories|bags|notebooks)\d*$/i.test(basePath)) {
+            if (!/^(?:images\/(?:(?:wallets?|accessories|bags|notebooks)\/)?)?(?:wallets?|accessories|bags|notebooks|blog)\d*$/i.test(basePath)) {
                 applyImageFallback(imgEl, titleText, categoryText);
                 return;
             }
@@ -1204,6 +1244,7 @@
             if (!container || !colorBadge || !initialsBadge) return;
             const hasAny = !colorBadge.classList.contains('hidden') || !initialsBadge.classList.contains('hidden');
             container.classList.toggle('hidden', !hasAny);
+            container.classList.toggle('flex', hasAny);
         }
 
         function updateModalImageColor() {
@@ -1238,7 +1279,7 @@
 
         function updateModalPrice() {
             if (!activeProduct) return;
-            const total = activeOrderMode === 'custom' ? activeProduct.basePrice + 1500 : activeProduct.basePrice;
+            const total = activeOrderMode === 'custom' ? activeProduct.basePrice + 45 : activeProduct.basePrice;
             document.getElementById('modal-total-price').textContent = formatRub(total);
         }
 
@@ -1389,7 +1430,9 @@
         function toggleMainInitialsRow() {
             const modeSelect = document.getElementById('order-mode-select');
             const isCustom = modeSelect.value.includes('Индивидуальный');
-            document.getElementById('main-initials-row').classList.toggle('hidden', !isCustom);
+            const initialsRow = document.getElementById('main-initials-row');
+            initialsRow.classList.toggle('hidden', !isCustom);
+            initialsRow.classList.toggle('grid', isCustom);
             const colorWrapper = document.getElementById('main-color-wrapper');
             const orderGrid = document.getElementById('main-order-grid');
             if (colorWrapper) {
@@ -1429,7 +1472,7 @@
             }
             const modeSelect = document.getElementById('order-mode-select');
             if (modeSelect) {
-                modeSelect.value = activeOrderMode === 'custom' ? 'Индивидуальный пошив (+1 500 ₽)' : 'Готовая модель';
+                modeSelect.value = activeOrderMode === 'custom' ? 'Индивидуальный пошив (+45 ₾)' : 'Готовая модель';
             }
             const colorSelect = document.getElementById('color-select');
             if (colorSelect && leatherColors[activeColorIndex]) {
@@ -1464,7 +1507,7 @@
             const phone = document.getElementById('modal-phone').value.trim();
             const colorName = leatherColors[activeColorIndex].name;
             const modeText = activeOrderMode === 'custom' ? 'Индивидуальный пошив' : 'Готовая модель';
-            const totalPrice = formatRub(activeOrderMode === 'custom' ? activeProduct.basePrice + 1500 : activeProduct.basePrice);
+            const totalPrice = formatRub(activeOrderMode === 'custom' ? activeProduct.basePrice + 45 : activeProduct.basePrice);
             const initialsVal = document.getElementById('modal-initials-input').value.trim().toUpperCase();
             const notes = document.getElementById('modal-custom-notes').value.trim();
 
